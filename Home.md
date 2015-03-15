@@ -1,1 +1,1 @@
-Welcome to the npackd wiki!
+See the table of contents on the right.
