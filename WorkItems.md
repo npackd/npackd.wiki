@@ -12,7 +12,7 @@ You can use the list of activities below to find something appropriate if you wo
   * filling the license information for packages
   * describing new packages. Windows command line/cmd.exe skills are required here.
 > Example of a package description:
-```
+```XML
 <package name="com.tracker-software.PDFXChangeViewer64">
     <title>PDF-XChange Viewer/64 bit</title>
     <url>http://www.tracker-software.com/product/pdf-xchange-viewer</url>
@@ -20,7 +20,7 @@ You can use the list of activities below to find something appropriate if you wo
 </package>
 ```
 > Example of a package version description (the most simple example):
-```
+```XML
 <version name="3.6.2" package="com.xxcopy.XXCopy">
     <url>http://xxcopy.com/download/xxfw3062.zip</url>
     <sha1>7cb2ff93b3e7b9cf8040d7ae1a1d598d2b4fa0bc</sha1>

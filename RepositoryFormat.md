@@ -16,7 +16,7 @@ Remark:
 
 The root element should be named **root** and can contain **package** and **version** tags:
 
-```
+```XML
 <root>
     <!-- 
         (since 2) specification version (1.0 if missing). The first number denotes
@@ -68,7 +68,7 @@ consecutively. Valid characters for the package name parts are:
 
 ### The license element ###
 
-```
+```XML
 <!--
     the *name* attribute is mandatory and contains the ID of the license.     
 -->
@@ -85,7 +85,7 @@ consecutively. Valid characters for the package name parts are:
 
 The **name** attribute is mandatory and is an ID.
 
-```
+```XML
 <package name="com.example.buggy-text-editor">
     <!-- (since 1/Npackd 1.7.0) optional one-line name of the Application -->
     <title>The Buggy Editor</title>
@@ -203,7 +203,7 @@ cmd.exe /U /E:ON /V:OFF /C ""<path and name of a .bat file>""
 **(since 3.1)**
 The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installation for package versions of type **one-file** and contains the full path and file name to the downloaded binary. Example: C:\Program Files\MyPackage\MyPackageInstaller.exe
 
-```
+```XML
 <version name="5.10.1.1007" package="com.activestate.active-perl"
         type="one-file"> 
     <!--
