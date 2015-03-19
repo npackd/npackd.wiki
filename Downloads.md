@@ -22,3 +22,4 @@ Map files and prereleases can be found here:
 
 ### Older releases ###
 Older releases are available [here](https://code.google.com/p/windows-package-manager/downloads/list?can=1&q=&colspec=Filename+Summary+Uploaded+ReleaseDate+Size+DownloadCount).
+
