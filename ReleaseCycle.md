@@ -7,13 +7,13 @@ Change the version number in wpmcpp\version.txt
   * unit tests in npackdcl.exe
   * wpmcpp\TestCases.txt
   * npackdcl\TestCases.txt
-  * wpmcpp\RunDrMemory.bat: install and remove AbiWord
+  * Run Dr. Memory: install and remove AbiWord
 
 ## Versioning ##
-Tag the version in Mercurial, commit, push.
+Tag the version in Git, commit, push.
 
 ## Packages ##
-Upload to code.google.com/p/windows-package-manager:
+Upload binaries to Sourceforge:
   * wpmcpp\32\Npackd32-X.XX.X.msi
   * wpmcpp\32\Npackd32-X.XX.X.zip
   * wpmcpp\32\Npackd32-X.XX.X.map
@@ -75,3 +75,4 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
     * post the link on Twitter
     * post the link on the forum
     * post the link on dzone.com
+
