@@ -1,3 +1,5 @@
+# New Npackd GUI/command line release #
+
 Change the version number in wpmcpp\version.txt
 
 ## Translations ##
@@ -75,4 +77,12 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
     * post the link on Twitter
     * post the link on the forum
     * post the link on dzone.com
+
+# Update for packages on npackd.appspot.com #
+  * create newest versions for all packages
+  * transfer the packages to https://github.com/tim-lebedkov/npackd
+  * backup the data from https://appengine.google.com/dashboard?&app_id=s~npackd
+  * backup the package binaries from http://sf.net/projects/npackd
+  * backup the package binaries from Dropbox
+  * backup the source code for all repositories on https://github.com/tim-lebedkov
 
