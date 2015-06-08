@@ -8,7 +8,7 @@ Change the version number in wpmcpp\version.txt
 ## Tests ##
   * unit tests in npackdcl.exe
   * wpmcpp\TestCases.txt
-  * npackdcl\TestCases.txt
+  * npackdcl\ftests with administrator privileges
   * Run Dr. Memory: install and remove AbiWord
 
 ## Versioning ##
@@ -81,8 +81,9 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
 # Update for packages on npackd.appspot.com #
   * create newest versions for all packages
   * transfer the packages to https://github.com/tim-lebedkov/npackd
+  * export the repository of Vim packages from vim.org to sf.net
   * backup the data from https://appengine.google.com/dashboard?&app_id=s~npackd
+  * backup the icons from Picasa
   * backup the package binaries from http://sf.net/projects/npackd
   * backup the package binaries from Dropbox
-  * backup the source code for all repositories on https://github.com/tim-lebedkov
 
