@@ -58,6 +58,7 @@ Announce the availability of the new alpha version on Twitter and on the Forum.
 
 ## Update the Wiki ##
 Create/update the "ChangeLog" and "CommandLine" pages in the Wiki.
+git log --pretty=format:"  * %s"|clip
 
 ## Beta ##
 If no significant bugs are found during 2 weeks, promote the version to a beta.

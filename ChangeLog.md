@@ -1,3 +1,53 @@
+# 1.20 #
+
+## Npackd ##
+  * screen shots for packages
+  * faster icon loading in multiple threads
+  * download sizes for packages are shown in the main table
+  * support for .ico, .gif, .jpg and .bmp images
+  * support for the file:// protocol for repositories, downloads, icons
+  * Spanish translation updated by www.jon99
+  * support for repositories in .zip files
+  * completely reworked progress panel
+  * ability to choose visible columns and reorder them
+  * "Toggle toolbar" action in the menu
+  * "Show changelog" action in the menu
+  * faster filling for the table with packages
+  * focusable links
+  * hide the command line window for a self-update
+  * include the translation files in the binary
+  * reduce the binary size by -Os
+  * show the failing SQL query in the error messages
+  * show the duration of the last search
+  * parallel loading of the repositories
+  * do not read the script output in memory
+  * allow installation/removal even if the repository update is in progress
+  * column for the download size
+  * do not download the same icon more than once
+  * reduce memory usage via icon cache on disk
+  * call VACUUM on the local package database to reduce the disk space usage
+  * delete file shortcuts in the background
+  * cut the package description at 200 characters to improve the scrolling performance in the table
+  * do not reload the repositories if the URLs were not changed in the settings dialog
+  * lower case for GUI labels
+  * XML validation for the "package" tag
+  * small improvement to the detection of programs from the control pane "software"
+  * bugfix: do not run self-update from the directory of the current Npackd/CL
+  * bugfix: progress is shown as 0% for 100%
+  * bugfix: tab order in various panels
+  * bugfix: a dot at the end of a path is not significant
+  * bugfix: CreateProcess arguments should include the program name
+  * bugfix: HTTP-cache was not used
+
+## NpackdCL ##
+  * show screenshot URLs
+  * bugfix: the program asks for the password in the console for the downloaded icons
+  * bugfix: NPACKD_CL may be set to "" if a particular package version is not in the Npackd.db
+  * bugfix: npackdcl "path" should work even if Data.db is unavailable
+
+## Repository format ##
+  * "link" tag for screenshots, changelogs, icons and home pages
+
 # 1.19 #
 
 ## Npackd ##
