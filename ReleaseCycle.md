@@ -66,9 +66,11 @@ If no significant bugs are found during 2 weeks, promote the version to a beta.
 ## Final ##
 If no significant bugs are found during 4 weeks after the beta release, promote the version to a stable and move the packages to the stable repository.
   * update the NpackdCL installation command on the home page
-  * update the screenshot on the home page http://npackd.appspot.com
+  * update the screenshot on http://npackd.appspot.com
+  * update the screenshot on http://sf.net/projects/npackd
+  * update the screenshot on https://github.com/tim-lebedkov/npackd
+  * change the bit.ly link on https://github.com/tim-lebedkov/npackd
   * change the downloads page
-  * upload the new screenshot to sf.net/projects/npackd
   * mark the Npackd 32/64 bit and NpackdCL packages on npackd.appspot.com as "stable"
   * change the stable version on sf.net
   * post to Twitter and to the forum
