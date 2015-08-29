@@ -1,3 +1,12 @@
+# 1.21 #
+
+## Npackd ##
+  * package removal does not fail anymore if some files are locked and cannot be deleted
+
+## NpackdCL ##
+  * show the output of the scripts on the console if the -d parameter is passed
+  * bugfix: script output is not stored in case of a failed installation or removal
+
 # 1.20 #
 
 ## Npackd ##
