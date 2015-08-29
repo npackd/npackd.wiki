@@ -13,6 +13,7 @@
 * [Repository hosting](wiki/RepositoryHosting)
 * [Same package](wiki/SamePackage)
 * [Work items](wiki/WorkItems)
+* [Using Npackd in GNU Make build scripts](wiki/UseInMake)
 
 ### Default repositories
 * [Default repository](wiki/DefaultRepository)

@@ -1,0 +1,24 @@
+# Introduction #
+
+Npackd can be easily integrated with GNU Make. It is recommended to choose the
+shell by setting the *SHELL* variable:
+
+```Make
+SHELL:=cmd.exe
+```
+
+The call to the built-in *shell* function below stores the location of the GCC
+package in the Make variable named *MINGW*.
+
+```Make
+MINGW=$(shell "$(NPACKD_CL)\npackdcl.exe" "path" "--package=mingw-w64-i686-sjlj-posix" "--versions=[4.9.2, 4.9.2]")
+```
+
+Once you have the location in a variable, you can use it in commands to have a
+reproducible build environment.
+
+```Make
+compile: 
+	set path=$(MINGW)\bin&&set quazip_path=$(QUAZIP)&& cd $(WHERE)\.. && "$(QT)\qtbase\bin\qmake.exe" ..\..\src\wpmcpp.pro -r -spec win32-g++ CONFIG+=$(CONFIG)
+```
+
