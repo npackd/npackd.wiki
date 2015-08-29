@@ -1,4 +1,4 @@
-# Introduction #
+# Using Npackd in GNU Make build scripts #
 
 Npackd can be easily integrated with GNU Make. It is recommended to choose the
 shell by setting the *SHELL* variable:
@@ -12,6 +12,15 @@ package in the Make variable named *MINGW*.
 
 ```Make
 MINGW=$(shell "$(NPACKD_CL)\npackdcl.exe" "path" "--package=mingw-w64-i686-sjlj-posix" "--versions=[4.9.2, 4.9.2]")
+```
+
+Note that the usage of unbalanced parenthesis is more complicated in Make. In 
+the following example the variable *RPAREN* is defined in order to avoid putting
+the right parenthesis itself.
+
+```Make
+RPAREN=)
+AI=$(shell "$(NPACKD_CL)\npackdcl.exe" "path" "--package=com.advancedinstaller.AdvancedInstallerFreeware" "--versions=[10, 20$(RPAREN)")
 ```
 
 Once you have the location in a variable, you can use it in commands to have a
