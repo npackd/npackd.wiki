@@ -18,7 +18,19 @@ Once you have the location in a variable, you can use it in commands to have a
 reproducible build environment.
 
 ```Make
+# rem note how && directly follows \bin. Otherwise the path would contain a space
 compile: 
 	set path=$(MINGW)\bin&&set quazip_path=$(QUAZIP)&& cd $(WHERE)\.. && "$(QT)\qtbase\bin\qmake.exe" ..\..\src\wpmcpp.pro -r -spec win32-g++ CONFIG+=$(CONFIG)
+```
+
+If you need different packages for different build options, you could use the
+*if* directive:
+
+```Make
+ifeq (32,$(findstring 32,$(PROFILE)))
+MINGW=$(shell "$(NPACKD_CL)\npackdcl.exe" "path" "--package=mingw-w64-i686-sjlj-posix" "--versions=[4.9.2, 4.9.2]")
+else
+MINGW=$(shell "$(NPACKD_CL)\npackdcl.exe" "path" "--package=mingw-w64-x86_64-seh-posix" "--versions=[4.9.2, 4.9.2]")
+endif
 ```
 
