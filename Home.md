@@ -18,7 +18,6 @@
 * [Default repository](wiki/DefaultRepository)
 * [Default 64 bit repository](wiki/DefaultRepository64Bit)
 * [Default repository for unstable sofware](wiki/DefaultRepositoryUnstableSofware)
-* [Default repository for Vim plugins](wiki/DefaultRepositoryVimPlugins)
 * [Libraries repository](wiki/LibrariesRepository)
 * [Rejected software](wiki/RejectedSoftware)
 
