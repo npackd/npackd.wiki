@@ -329,6 +329,22 @@ if (fso.FolderExists(menu + "\\D")) {
 }
 ```
 
+## Clicking on a button in a confirmation dialog during the uninstallation ##
+.Npackd\Unnstall.bat
+```Batchfile
+start "Confirm Uninstall" cscript //Nologo //B //E:JScript //T:300 //U .Npackd\ConfirmUninstall.js
+uninstall.exe /S _?=%CD%
+```
+
+.Npackd\ConfirmUninstall.js
+```JavaScript
+var WshShell = WScript.CreateObject("WScript.Shell");
+WScript.Sleep(60000);
+WshShell.AppActivate("NetSurf - NetSurf Uninstall");
+WScript.Sleep(10000);
+WshShell.SendKeys("{ENTER}");
+```
+
 ## Changing a value in the registry ##
 .Npackd\Unnstall.bat
 ```Batchfile
