@@ -264,13 +264,15 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
     <hash-sum type="SHA-256">d32b568cd1b96d459e7291ebf4b25d007f275c9f13149beeb782fac0716613f8</hash-sum>
 
     <!-- 
-        (since 2) a package dependency. The format is ("[" | "(") <Version> "," <Version> (")" | "]").
+        (since 2) a package dependency. 
+        The format is ("[" | "(") <Version> "," <Version> (")" | "]").
         The square brackets [ and ] are used for inclusive bounds, round brackets ( and ) are used for
         non-inclusive bounds. The package with the name com.microsoft.Windows is
         used to express compatible Windows versions. The dependency below is equivalent to
         [Windows 2000...Windows 7). Since Npackd 1.15 also
         com.microsoft.Windows32 (only on 32-bit Windows) and
         com.microsoft.Windows64 (only on 64-bit Windows) are defined.
+
         (since 3) an optional "variable" tag can be used to compute the installation
         path of the dependency and store it in the environment variable
         with the specified name. This variable will only be available
