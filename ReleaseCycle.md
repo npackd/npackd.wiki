@@ -87,4 +87,5 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
   * backup the data from https://appengine.google.com/dashboard?&app_id=s~npackd
   * backup the icons from Picasa
   * backup the package binaries from http://sf.net/projects/npackd
+  * backup the package binaries from http://files.npackd.org
 
