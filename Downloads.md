@@ -10,8 +10,8 @@ Please make sure that you choose the right installer for your PC, otherwise the 
 
 | | *for 32-bit OS*| *for 64-bit OS*|*command line client NpackdCL for 32-bit and 64-bit OS*
 | ------------- |-------------| -----|----------------------------------
-|  *MSI*     | [Npackd32-1.20.5.msi](http://sourceforge.net/projects/npackd/files/com.googlecode.windows-package-manager.Npackd/Npackd32-1.20.5.msi/download) (7.5 MB) | [Npackd64-1.20.5.msi](http://sourceforge.net/projects/npackd/files/com.googlecode.windows-package-manager.Npackd64/Npackd64-1.20.5.msi/download) (7.5 MB) | [NpackdCL-1.20.5.msi](http://sourceforge.net/projects/npackd/files/com.googlecode.windows-package-manager.NpackdCL/NpackdCL-1.20.5.msi/download) (3.1 MB)
-| *ZIP*      | [Npackd32-1.20.5.zip](http://sourceforge.net/projects/npackd/files/com.googlecode.windows-package-manager.Npackd/Npackd32-1.20.5.zip/download) (6.9 MB)|   [Npackd64-1.20.5.zip](http://sourceforge.net/projects/npackd/files/com.googlecode.windows-package-manager.Npackd64/Npackd64-1.20.5.zip/download) (6.9 MB) |[NpackdCL-1.20.5.zip](http://sourceforge.net/projects/npackd/files/com.googlecode.windows-package-manager.NpackdCL/NpackdCL-1.20.5.zip/download) (2.6 MB)
+|  *MSI*     | [Npackd32-1.20.5.msi](https://github.com/tim-lebedkov/packages/releases/download/initial/Npackd32-1.20.5.msi) (7.2 MB) | [Npackd64-1.20.5.msi](https://github.com/tim-lebedkov/packages/releases/download/initial/Npackd64-1.20.5.msi) (7.2 MB) | [NpackdCL-1.20.5.msi](https://github.com/tim-lebedkov/packages/releases/download/initial/NpackdCL-1.20.5.msi) (2.9 MB)
+| *ZIP*      | [Npackd32-1.20.5.zip](https://github.com/tim-lebedkov/packages/releases/download/initial/Npackd32-1.20.5.zip) (6.6 MB)|   [Npackd64-1.20.5.zip](https://github.com/tim-lebedkov/packages/releases/download/initial/Npackd64-1.20.5.zip) (6.6 MB) |[NpackdCL-1.20.5.zip](https://github.com/tim-lebedkov/packages/releases/download/initial/NpackdCL-1.20.5.zip) (2.5 MB)
 
 ## Other resources ##
 
