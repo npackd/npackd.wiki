@@ -1,11 +1,26 @@
 # 1.21 #
 
 ## Npackd ##
+  * download all binaries necessary for an update first to cope with unstable
+    network connections
   * package removal does not fail anymore if some files are locked and cannot be deleted
+  * show the last 10 lines of a script output in the UI in case of an error
+  * show only one login dialog at a time
+  * find and close more programs that block a directory
+  * use the exact match for a package name even if an inexact match exists
+  * do not detect Npackd just because it was executed. This can lead to Npackd being detected in a temporary directory.
 
 ## NpackdCL ##
+  * show the last 10 lines of a script output in case of an error
+  * "--non-interactive" option to disable user interaction
+  * "--file" option for "add" to define the exact installation directory
+  * "--keep-directories" option for "update" to keep the packages in the same directories during an update
   * show the output of the scripts on the console if the -d parameter is passed
+  * use the exact match for a package name even if an inexact match exists
+  * find and close more programs that block a directory
+  * do not detect NpackdCL just because it was executed. This can lead to NpackdCL being detected in a temporary directory.
   * bugfix: script output is not stored in case of a failed installation or removal
+  * bugfix: show only one login prompt at a time
 
 # 1.20 #
 
