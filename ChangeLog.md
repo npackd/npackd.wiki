@@ -7,20 +7,42 @@
   * show the last 10 lines of a script output in the UI in case of an error
   * show only one login dialog at a time
   * find and close more programs that block a directory
+  * show dependencies as clickable links
+  * log the information about installation and removal of a package to the Windows Event Log
   * use the exact match for a package name even if an inexact match exists
+  * delete file shares if they block a package from being removed
   * do not detect Npackd just because it was executed. This can lead to Npackd being detected in a temporary directory.
+  * enable WinINet HTTP gzip decompression
+  * include the version information into the .exe file
+  * bugfix: the program deletes sometimes the download URL for package versions and cannot install them
 
 ## NpackdCL ##
   * show the last 10 lines of a script output in case of an error
   * "--non-interactive" option to disable user interaction
   * "--file" option for "add" to define the exact installation directory
   * "--keep-directories" option for "update" to keep the packages in the same directories during an update
+  * "--install" option for "update" to install the newest version if nothing was installed
+  * "--version" option for "path" to easily find a particular package version
+  * "--versions" option for "add" to install any version from the specified range
+  * "--file" option for "update" to install the newest version in the specified directory
   * show the output of the scripts on the console if the -d parameter is passed
+  * do not notify other programs about changes to the NPACKD_CL environment variable as it takes about 5 seconds
+  * do not detect MSI packages in "add", "remove" and "update" as it takes up to 4 seconds
   * use the exact match for a package name even if an inexact match exists
   * find and close more programs that block a directory
+  * delete file shares if they block a package from being removed
+  * log the information about installation and removal of a package to the Windows Event Log
+  * "where" to search for a specific file or directory in all installed package versions
   * do not detect NpackdCL just because it was executed. This can lead to NpackdCL being detected in a temporary directory.
+  * commands now fail if an appropriate option is used (e.g. "install" in "search")
+  * "--bare-format" option for "list-repos" to only output the repository URLs
+  * "set-repo" to change the list of used repositories
+  * enable WinINet HTTP gzip decompression
+  * output the executed SQL statements in debug mode
   * bugfix: script output is not stored in case of a failed installation or removal
   * bugfix: show only one login prompt at a time
+  * bugfix: use Windows style line endings in the console output
+  * bugfix: the program deletes sometimes the download URL for package versions and cannot install them
 
 # 1.20 #
 

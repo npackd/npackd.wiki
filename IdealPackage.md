@@ -27,10 +27,11 @@ find out the geographical location of the user via the IP address and redirect
 to another URL that is closer to the user.
 
 A package download should also be secure. This means that HTTPS should be used.
-The Npackd repository format allows the definition of an SHA1
-sum for the downloaded binary. This possibility should also be used to prevent
+The Npackd repository format allows the definition of an SHA-256
+sum for the downloaded binary (SHA1 is not recommended anymore). 
+This possibility should also be used to prevent
 binary change for a hacked download location. Sometimes software vendors publish
-a newer program version at the same location. In this case SHA1 definition in
+a newer program version at the same location. In this case SHA-256 definition in
 the repository cannot be used making the download less secure.
 
 It is also very important to have a reproducible download location. Once a binary
