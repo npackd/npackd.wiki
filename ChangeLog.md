@@ -14,10 +14,12 @@
   * do not detect Npackd just because it was executed. This can lead to Npackd being detected in a temporary directory.
   * enable WinINet HTTP gzip decompression
   * include the version information into the .exe file
+  * always create the "NpackdDetected" directory under "C:\Program Files"
   * bugfix: the program deletes sometimes the download URL for package versions and cannot install them
 
 ## NpackdCL ##
   * show the last 10 lines of a script output in case of an error
+  * "ncl place" to register an already installed package version within Npackd
   * "--non-interactive" option to disable user interaction
   * "--file" option for "add" to define the exact installation directory
   * "--keep-directories" option for "update" to keep the packages in the same directories during an update
@@ -39,6 +41,7 @@
   * "set-repo" to change the list of used repositories
   * enable WinINet HTTP gzip decompression
   * output the executed SQL statements in debug mode
+  * always create the "NpackdDetected" directory under "C:\Program Files"
   * bugfix: script output is not stored in case of a failed installation or removal
   * bugfix: show only one login prompt at a time
   * bugfix: use Windows style line endings in the console output
