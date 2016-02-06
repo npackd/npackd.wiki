@@ -362,10 +362,6 @@ var val = wsh.RegWrite("HKEY_LOCAL_MACHINE\\SOFTWARE\\MyCompany\\MySoftware\\Set
 ```Batchfile
 if %errorlevel% neq 0 exit /b %errorlevel%
 ```
-or
-```Batchfile
-command || exit /b %errorlevel%
-```
 
 ## Testing for 64-bit Windows ##
 ```Batchfile
