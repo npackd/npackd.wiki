@@ -1,6 +1,8 @@
 # Introduction #
 
-To host your own repository you would need an HTTP server and the repository XML file.
+To host your own repository you would need an HTTP server or a shared folder and the repository XML file.
+It is also possible to use a local XML file as a repository, but in this case the repository will
+only be visible from the same computer.
 
 # Default Npackd repository #
 
@@ -13,6 +15,12 @@ There are different ways to get an HTTP server:
   * you could host your public repository on http://github.com as a gist. Example: https://gist.github.com/4132983 Please note that you should access this repository using the "raw" link: https://gist.github.com/raw/4132983/dabecde48c796d4fdfa2f645bb744ac58640572c/TestRepository.xml
   * install Apache via Npackd, start it from the Windows services control panel, put your XML repository under `C:\Program Files (x86)\Apache_HTTP_Server\htdocs\MyRepository.xml` and access it via http://localhost:8083/MyRepository.xml
   * install npackd-gae-web (http://code.google.com/p/windows-package-manager/source/checkout?repo=npackd-gae-web) on GAE (https://developers.google.com/appengine/) and host your packages there. Example: http://npackd.appspot.com
+
+# Windows shares #
+
+Just place your repository file on a share and use the following URL syntax to refer to it:
+
+file://myserver/myshare/MyRepository.xml
 
 # Cloud based solutions #
 ## Dropbox ##
@@ -32,3 +40,9 @@ name and the files downloaded by Npackd would be always named "uc".
 ## Microsoft SkyDrive ##
 Microsoft SkyDrive unfortunately does not provide stable URLs to the public
 files.
+
+# Local repository #
+
+Just place your repository somewhere on the disk use the following URL syntax to refer to it:
+
+file:///C:\myDirectory/MyRepository.xml
