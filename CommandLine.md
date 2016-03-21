@@ -8,6 +8,92 @@ Version 1 of the NpackdCL package always has `npackdcl.exe` in the root director
 
 Since 1.19 `ncl.exe` is distributed in the root directory with exactly the same options as `npackdcl.exe` in order to reduce typing.
 
+# List of options for NpackdCL 1.20.5 #
+
+```
+ncl 1.21.5 - Npackd command line tool
+Usage:
+    ncl add (--package=<package>
+            [--version=<version> | --versions=<versions>])+ 
+            [--non-interactive] [--file=<installation directory>]
+        installs packages. The newest available version will be 
+        installed, if none is specified.
+        Short package names can be used here
+        (e.g. App instead of com.example.App)
+    ncl add-repo --url=<repository>
+        appends a repository to the list
+    ncl check
+        checks the installed packages for missing dependencies
+    ncl detect [--non-interactive]
+        download repositories and detect packages from the MSI 
+        database and software control panel
+    ncl info --package=<package> [--version=<version>]
+        shows information about the specified package or package
+        version
+    ncl install-dir
+        prints the directory where packages will be installed
+    ncl list [--status=installed | all] [--bare-format]
+        lists package versions sorted by package name and version.
+        Please note that since 1.18 only installed package versions
+        are listed regardless of the --status switch.
+    ncl list-repos [--bare-format]
+        list currently defined repositories
+    ncl help
+        prints this help
+    ncl path --package=<package>
+            [--version=<version> | --versions=<versions>]
+        searches for an installed package and prints its location
+    ncl place --package=<package>
+            --version=<version> --file=<directory>
+        registers a package version installed without Npackd
+    ncl remove|rm (--package=<package> [--version=<version>])+
+           [--end-process=<types>]
+        removes packages. The version number may be omitted, 
+        if only one is installed.
+        Short package names can be used here
+        (e.g. App instead of com.example.App)
+    ncl remove-repo --url=<repository>
+        removes a repository from the list
+    ncl set-repo (--url=<repository>)+
+        changes the currently defined repositories
+    ncl search [--query=<search terms>] [--status=installed | all]
+            [--bare-format]
+        full text search. Lists found packages sorted by package name.
+        All packages are shown by default.
+    ncl set-install-dir --file=<directory>
+        changes the directory where packages will be installed
+    ncl update (--package=<package>)+ [--end-process=<types>]
+            [--install] [--keep-directories]
+            [--non-interactive] [--file=<installation directory>]
+        updates packages by uninstalling the currently installed
+        and installing the newest version. 
+        Short package names can be used here
+        (e.g. App instead of com.example.App)
+    ncl where --file=<relative path>
+        finds all installed packages with the specified file or
+            directory
+    ncl which --file=<file>
+        finds the package that owns the specified file or directory
+Options:
+    -b, --bare-format         bare format (no heading or summary)
+    -d, --debug               turn on the debug output
+    -e, --end-process         list of ways to close running applications (c=close, k=kill, s=disconnect from file shares). The default value is 'c'.
+    -f, --file                file or directory
+    -i, --install             install a package if it was not installed
+    -k, --keep-directories    use the same directories for updated packages
+    -n, --non-interactive     assume that there is no user and do not ask for input
+    -p, --package             internal package name (e.g. com.example.Editor or just Editor)
+    -q, --query               search terms (e.g. editor)
+    -r, --versions            versions range (e.g. [1.5,2))
+    -s, --status              filters package versions by status
+    -u, --url                 repository URL (e.g. https://www.example.com/Rep.xml)
+    -v, --version             version number (e.g. 1.5.12)
+
+The process exits with the code unequal to 0 if an error occures.
+If the output is redirected, the texts will be encoded as UTF-8.
+
+See https://github.com/tim-lebedkov/npackd/wiki/CommandLine for more details.
+```
 
 # List of options for NpackdCL 1.20.5 #
 
