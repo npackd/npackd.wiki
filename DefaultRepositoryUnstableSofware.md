@@ -1,11 +1,10 @@
 #summary Description of the default repository for unstable software.
 
-  * Repository URL: http://windows-package-manager.googlecode.com/hg/repository/RepUnstable.xml
+  * Repository URL: https://npackd.appspot.com/rep/xml?tag=unstable
   * All software packages in this repository can be installed for free for private use. No trial versions are present. Please consult the corresponding licenses if you want to use them commercially.
   * If possible, no UI is shown and no desktop or quick launch icons are created.
   * only unstable versions of packages from the default stable repository are included. Only versions requested by users are added.
   * All packages contain 32-bit software. Most of them work also on 64-bit Windows.
-  * See [http://code.google.com/p/windows-package-manager/source/list?path=/repository/RepUnstable.xml here] for recently added packages and versions. You can also subscribe to the RSS feed there.
   * all download sites are tested using [http://www.urlvoid.com URLVoid]
   * automatic updates are disabled where possible
   * all software is available in english

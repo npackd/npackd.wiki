@@ -80,7 +80,7 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
   * post to Twitter and to the forum
   * post a "What is new in X.XX" article on dzone.com
   * upload a screencast with the overview of new features to YouTube
-    * replace the screencast on code.google.com/p/windows-package-manager
+    * replace the screencast on npackd.appspot.com
     * post the link on Twitter
     * post the link on the forum
     * post the link on dzone.com

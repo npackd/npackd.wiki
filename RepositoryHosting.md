@@ -14,7 +14,7 @@ There are different ways to get an HTTP server:
   * on many Windows server systems IIS is already installed. All you need is to put your XML file under `C:\InetPub\wwwroot\MyRepository.xml` and access it via http://localhost/MyRepository.xml
   * you could host your public repository on http://github.com as a gist. Example: https://gist.github.com/4132983 Please note that you should access this repository using the "raw" link: https://gist.github.com/raw/4132983/dabecde48c796d4fdfa2f645bb744ac58640572c/TestRepository.xml
   * install Apache via Npackd, start it from the Windows services control panel, put your XML repository under `C:\Program Files (x86)\Apache_HTTP_Server\htdocs\MyRepository.xml` and access it via http://localhost:8083/MyRepository.xml
-  * install npackd-gae-web (http://code.google.com/p/windows-package-manager/source/checkout?repo=npackd-gae-web) on GAE (https://developers.google.com/appengine/) and host your packages there. Example: http://npackd.appspot.com
+  * install npackd-gae-web (https://github.com/tim-lebedkov/npackd-gae-web) on GAE (https://developers.google.com/appengine/) and host your packages there. Example: http://npackd.appspot.com
 
 # Windows shares #
 

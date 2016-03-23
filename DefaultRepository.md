@@ -1,7 +1,7 @@
 #summary Description of the default repository.
 
-  * Repository URL: http://windows-package-manager.googlecode.com/hg/repository/Rep.xml
-  * Currently over [http://code.google.com/p/windows-package-manager/source/browse/repository/Rep.xml 300 applications] are available.
+  * Repository URL: https://npackd.appspot.com/rep/xml?tag=stable
+  * Currently over [https://npackd.appspot.com/rep/xml?tag=stable 300 applications] are available.
   * packages are updated regularly. The current update rate is about 3 months.
   * All software packages in this repository can be installed for free for private use. No trial versions are present. Please consult the corresponding licenses if you want to use them commercially.
   * Only stable packages are added to the repository (exceptions are packages with no existing stable versions).

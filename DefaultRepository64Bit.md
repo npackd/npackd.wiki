@@ -1,6 +1,6 @@
 #summary Description of the default repository for 64-bit software.
 
-  * Repository URL: http://windows-package-manager.googlecode.com/hg/repository/Rep64.xml
+  * Repository URL: https://npackd.appspot.com/rep/xml?tag=stable64
   * All software packages in this repository can be installed for free for private use. No trial versions are present. Please consult the corresponding licenses if you want to use them commercially.
   * only 64-bit versions of packages are included. 
   * packages are updated regularly. The current update rate is about 3 months.

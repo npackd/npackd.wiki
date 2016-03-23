@@ -1,7 +1,7 @@
 #summary Description of the programming libraries repository.
 
   * this repository contains only libraries for different programming languages and is only useful for software developers. Most of the packages contain the source code.
-  * Repository URL: http://windows-package-manager.googlecode.com/hg/repository/Libs.xml
+  * Repository URL: https://npackd.appspot.com/rep/xml?tag=libs
   * Currently only a few packages are available.
   * packages are updated regularly. The current update rate is about 3 months.
   * All software packages in this repository can be installed for free for private use. No trial versions are present. Please consult the corresponding licenses if you want to use them commercially.

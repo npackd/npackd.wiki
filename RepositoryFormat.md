@@ -166,7 +166,7 @@ List of recommended categories:
 Since April 2013 the recommended naming scheme was changed from camel cased
 identifiers like QuaZIPSource to all lowercase separated by dashes like
 quazip-source. Additionally the default repositories hosted at
-http://code.google.com/p/windows-package-manager started to use empty domain
+https://npackd.appspot.com started to use empty domain
 prefix which is now reserved for the default repositories.
 
 For the most open source projects the domain already contains the name of the project and the package name will contain this twice.
