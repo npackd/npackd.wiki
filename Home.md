@@ -20,7 +20,6 @@
 * [Default 64 bit repository](wiki/DefaultRepository64Bit)
 * [Default repository for unstable sofware](wiki/DefaultRepositoryUnstableSofware)
 * [Libraries repository](wiki/LibrariesRepository)
-* [Rejected software](wiki/RejectedSoftware)
 
 ### Downloads
 * [Downloads](wiki/Downloads)
