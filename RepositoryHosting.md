@@ -45,4 +45,4 @@ files.
 
 Just place your repository somewhere on the disk use the following URL syntax to refer to it:
 
-file:///C:\myDirectory/MyRepository.xml
+file:///C:/myDirectory/MyRepository.xml
