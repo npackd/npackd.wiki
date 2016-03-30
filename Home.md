@@ -1,19 +1,20 @@
 # Documentation
 
 ### Guides
-* [Build instructions](wiki/BuildInstructions)
 * [Changelog](wiki/ChangeLog)
 * [Command line](wiki/CommandLine)
 * [Command line installation](wiki/CommandLineInstallation)
+* [Internals](wiki/Internals)
 * [Ideal package](wiki/IdealPackage)
 * [Installation scripts](wiki/InstallationScripts)
 * [Package C++ libraries](wiki/PackageCPPLibraries)
 * [Release cycle](wiki/ReleaseCycle)
 * [Repository format](wiki/RepositoryFormat)
 * [Repository hosting](wiki/RepositoryHosting)
-* [Same package](wiki/SamePackage)
-* [Work items](wiki/WorkItems)
 * [Using Npackd in GNU Make build scripts](wiki/UseInMake)
+* [Same package](wiki/SamePackage)
+* [Build instructions](wiki/BuildInstructions)
+* [Work items](wiki/WorkItems)
 
 ### Default repositories
 * [Default repository](wiki/DefaultRepository)

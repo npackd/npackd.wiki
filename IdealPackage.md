@@ -56,6 +56,8 @@ Npackd only supports numeric version numbers. If possible, packages should
 follow this scheme. If code names are used for particular package versions, it
 should be clear which real package versions should be used instead.
 
+A package should also not fail to install if a newer version is already present.
+
 # Package format #
 
 Npackd supports packages in ZIP format natively. All other installation formats
