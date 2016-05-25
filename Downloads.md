@@ -1,14 +1,6 @@
-﻿#summary Download overview page
+﻿# Downloads #
 
-# Download #
-
-**The current stable version is: 1.21.6**
-
-For detailed info on what's new, read the ChangeLog.
-
-Please make sure that you choose the right installer for your PC, otherwise the setup will fail.
-
-https://github.com/tim-lebedkov/npackd-cpp/releases/tag/version_1.21.6
+https://github.com/tim-lebedkov/npackd-cpp/releases
 
 ### Older releases ###
 
