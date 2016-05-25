@@ -70,8 +70,9 @@ If no significant bugs are found during 2 weeks, promote the version to a beta.
 ## Final ##
 If no significant bugs are found during 4 weeks after the beta release, promote the version to a stable and move the packages to the stable repository.
   * update the NpackdCL installation command on https://github.com/tim-lebedkov/npackd-cpp
-  * update the screenshot on http://sf.net/projects/npackd
   * change the downloads page https://github.com/tim-lebedkov/npackd/wiki/Downloads
+  * remove the "pre-release" mark at https://github.com/tim-lebedkov/npackd-cpp/releases/edit/version_1.21.6
+  * update Menu.html and Carousel.html in NpackdWeb
   * mark the Npackd 32/64 bit and NpackdCL packages on npackd.appspot.com as "stable"
   * post to Twitter and to the forum
   * post a "What is new in X.XX" article on dzone.com
