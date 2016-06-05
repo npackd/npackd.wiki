@@ -29,8 +29,9 @@ The root element should be named **root** and can contain **package** and **vers
         Npackd 1.18 implements the version 3.1 of the specification.
         Npackd 1.19 implements the version 3.2 of the specification.
         Npackd 1.20 implements the version 3.3 of the specification.
+        Npackd 1.22 implements the version 3.4 of the specification.
     -->
-    <spec-version>3.3</spec-version>
+    <spec-version>3.4</spec-version>
 
     <license ...>
         ....
@@ -207,16 +208,43 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
 <version name="5.10.1.1007" package="com.activestate.active-perl"
         type="one-file"> 
     <!--
-        The nested tag *important-file* is used to denote important files in a package. 
+        The nested tags *important-file* are used to denote important files in a package. 
         Shortcuts in the Windows start menu will be automatically created/deleted 
         if a package is installed/unistalled. The *path* and *title* attributes are 
         used to choose a file from the package and to give it an appropriate title.
         Some .exe or .msi based installations override shortcuts in the start menu
         from a different version of the same package. That is why it is sometimes
         necessary to use this tag even for such installations.
+        The installation of a package will fail if the corresponding file is not
+        found.
     -->
     <important-file path="ActivePerl-5.10.1.1007-MSWin32-x86.msi"
             title="Installer"/> 
+
+    <!--
+        (since 3.4/Npackd 1.22) The nested tags *cmd-file* are used to describe
+        important command line programs in a package. 
+        Shortcuts in the directory "%allusersprofile%\Npackd\Commands" will be 
+        automatically created/deleted if a package version is 
+        installed/unistalled. On Windows 7 this would be 
+        "C:\ProgramData\Npackd\Commands". This directory can be added to the 
+        PATH variable to make all command line tools installed via Npackd
+        available from the command line. Please do not try to change the files
+        in this directory as they will be overriden the next time you run 
+        Npackd.
+        The *path* attribute is used to choose a file from the package.
+        If multiple versions of a package define a command line tool with the 
+        same name, the newer version will be chosen. If multiple packages define
+        a command line tool with the same name, the package with the bigger name
+        will win. The package names will be compared using the Unicode code 
+        points so that, e.g. "mingw-w64" will win over "mingw" or "cygwin".
+        Please also note that all the links be placed in the same directory. 
+        There will be no sub-directories under 
+        "%allusersprofile%\Npackd\Commands".
+        The installation of a package will fail if the corresponding file is not
+        found.
+    -->
+    <cmd-file path="bin\perl.exe"/> 
 
     <!-- 
         (since 1/Npackd 1.10) additional files can be placed in the package directory. The whole file content 
