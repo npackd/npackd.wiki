@@ -77,7 +77,12 @@ consecutively. Valid characters for the package name parts are:
     <!-- (since 2.1/Npackd 1.15) optional one-line title of the license -->
     <title>GPLv3</title>
 
-    <!-- (since 2.1/Npackd 1.15) an optional web page URL for the license description -->
+    <!-- 
+        (since 2.1/Npackd 1.15) an optional web page URL for the license description 
+        
+        (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
+        resolved relative to the URL of the repository.
+    -->
     <url>http://www.gnu.org/licenses/gpl.html</url>
 </license>
 ```
@@ -95,6 +100,9 @@ The **name** attribute is mandatory and is an ID.
         (since 1/Npackd 1.9.0) an optional web page URL for package 
         description. The same value can be supplied using
         the <link rel="homepage" href="..."/> tag.
+        
+        (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
+        resolved relative to the URL of the repository.
      -->
     <url>http://www.example.com/BuggyTextEditor.html</url>
 
@@ -105,6 +113,9 @@ The **name** attribute is mandatory and is an ID.
         (since 2) optional URL for the package icon. Only .png icons are supported.
         The usual size is 32x32 pixels. The same value can be supplied using
         the <link rel="icon" href="..."/> tag.
+        
+        (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
+        resolved relative to the URL of the repository.
     -->
     <icon>http://www.example.com/BuggyTextEditor/icon.png</icon>
 
@@ -138,6 +149,9 @@ The **name** attribute is mandatory and is an ID.
         - "screenshot" PNG screen shot. Multiple screen shots are allowed.
         The attribute "href" is mandatory and should contain a valid URL to the
         resource.
+        
+        (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
+        resolved relative to the URL of the repository.
     -->
     <link rel="homepage" href="http://www.example.com/BuggyTextEditor"/>
     <link rel="icon" href="http://www.example.com/BuggyTextEditor/icon.png"/>
@@ -275,8 +289,12 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
 
     <!-- 
         URL where the package can be downloaded (http: or https:).
+        
         (since 2.1) the tag is not mandatory. Package version 
         definitions without a valid URL can only be used for detection. 
+        
+        (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
+        resolved relative to the URL of the repository.
     -->
     <url>http://downloads.activestate.com/ActivePerl/releases/5.10.1.1007/ActivePerl-5.10.1.1007-MSWin32-x86.msi</url> 
 

@@ -86,9 +86,11 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
 # Update for packages on npackd.appspot.com #
   * create newest versions for all packages
   * transfer the package definitions to https://github.com/tim-lebedkov/npackd
-  * backup the data from https://appengine.google.com/dashboard?&app_id=s~npackd
+  * backup the data from https://ah-builtin-python-bundle-dot-npackd.appspot.com/_ah/datastore_admin?app_id=npackd 
+      to the bucket npackd-backup.
   * backup the icons from Picasa
   * backup the package binaries from http://sf.net/projects/npackd
   * backup the package binaries from http://files.npackd.org
+  * backup the package binaries from https://github.com/tim-lebedkov/packages/releases
   * announce the updates in the Npackd user group and on Twitter
 
