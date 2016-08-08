@@ -331,7 +331,8 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
 
     <!--
         (since 2.1) optional MSI product GUID for package
-        detection
+        detection. This is deprecated since 3.4/Npackd 1.22. Please use
+        the "detect" tag instead.
     -->
     <detect-msi>{1D2C96C3-A3F3-49E7-B839-95279DED837F}</detect-msi>
 
@@ -347,5 +348,15 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
         <!-- SHA1 of the file -->
         <sha1>8D244BE2B690093283138698AF5669A6861E5E20</sha1>
     </detect-file>
+    
+    <!--
+        (since 3.4/Npackd 1.22) optional package detection. This tag connects
+        packages as visible from other package managers to Npackd.
+        The two third party package managers supported by Npackd are MSI
+        and packages from the Software control panel. The package names follow
+        the following schemes: "msi.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" and
+        "control-panel.xxxxxxxxxx".
+    -->
+    <detect package="msi.1d2c96c3-a3f3-49e7-b839-95279ded837f" version="5.10"/>
 </version> 
 ```
