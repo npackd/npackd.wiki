@@ -6,7 +6,6 @@
 * [Command line installation](wiki/CommandLineInstallation)
 * [Internals](wiki/Internals)
 * [Ideal package](wiki/IdealPackage)
-* [Installation scripts](wiki/InstallationScripts)
 * [Package C++ libraries](wiki/PackageCPPLibraries)
 * [Release cycle](wiki/ReleaseCycle)
 * [Repository format](wiki/RepositoryFormat)
