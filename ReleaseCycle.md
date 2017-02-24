@@ -13,21 +13,6 @@
   * npackdcl\ftests with administrator privileges
   * Run Dr. Memory: install and remove AbiWord
 
-## Dev packages ##
-Create the following packages from the repository
-  * hg clone -u NpackdVersion\_X.XX.X https://tim.lebedkov@code.google.com/p/windows-package-manager.npackd-cpp/ X.XX.X\_32
-  * hg clone -u NpackdVersion\_X.XX.X https://tim.lebedkov@code.google.com/p/windows-package-manager.npackd-cpp/ X.XX.X\_64
-
-Execute the following scripts in X.XX.X\_32:
-  * build projects for 32 bit
-
-Execute the following scripts in X.XX.X\_64:
-  * build projects for 64 bit
-
-Create packages on npackd.appspot.com in the **libs** repository for:
-  * Npackd dev x86\_64 w64
-  * Npackd dev i686 w64
-
 ## Versioning ##
 Tag the version in Git, commit, push.
 
