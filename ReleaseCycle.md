@@ -14,20 +14,9 @@
   * Run Dr. Memory: install and remove AbiWord
 
 ## Versioning ##
-Tag the version in Git, commit, push.
+Tag the version in Git, commit, push. The binaries will be automatically uploaded to Github. Publish the release at Github as a "draft".
 
 ## Packages ##
-Upload binaries to Github:
-  * wpmcpp\32\Npackd32-X.XX.X.msi
-  * wpmcpp\32\Npackd32-X.XX.X.zip
-  * wpmcpp\32\Npackd32-X.XX.X.map
-  * wpmcpp\64\Npackd64-X.XX.X.msi
-  * wpmcpp\64\Npackd64-X.XX.X.zip
-  * wpmcpp\64\Npackd64-X.XX.X.map
-  * npackdcl\32\NpackdCL-X.XX.X.msi
-  * npackdcl\32\NpackdCL-X.XX.X.zip
-  * npackdcl\32\NpackdCL-X.XX.X.map
-
 Create packages on npackd.appspot.com in the **unstable** repository for:
   * Npackd 32 bit
   * Npackd 64 bit
