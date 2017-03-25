@@ -22,21 +22,27 @@ Create packages on npackd.appspot.com in the **unstable** repository for:
   * Npackd 64 bit
   * NpackdCL
 
-## Issues ##
-Mark all issues with Milestone-X.XX as FixedPleaseTest
+## Update on all servers ##
+Update Npackd and NpackdCL to the newest version on all available servers.
+
+## Update the npackd project on Github ##
+Change the Appveyor script to use the newest version of NpackdCL.
 
 ## bit.ly ##
 Create a bit.ly link, e.g. http://bit.ly/npackdcl-1_17_9
-
-## Announcement ##
-Announce the availability of the new alpha version on Twitter and on the Forum.
 
 ## Update the Wiki ##
 Create/update the "ChangeLog" and "CommandLine" pages in the Wiki.
 git log --pretty=format:"  * %s"|clip
 
-## Update the npackd project on Github ##
-Change the Appveyor script to use the newest version of NpackdCL.
+On Linux:
+git log --pretty=format:"  * %s"|xclip -selection c
+
+## Issues ##
+Mark all issues with Milestone-X.XX as FixedPleaseTest
+
+## Announcement ##
+Announce the availability of the new alpha version on Twitter and on the Forum.
 
 ## Beta ##
 If no significant bugs are found during 2 weeks, promote the version to a beta.

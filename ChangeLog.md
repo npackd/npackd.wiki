@@ -1,3 +1,37 @@
+; -*-Markdown-*-
+
+# 1.22 #
+
+## Npackd ##
+  * export for packages
+  * action "Run" for a package
+  * software detection in parallel threads
+  * remove duplicates from the list of installation directories
+  * make .msi packages and packages from the Software Control Panel look more like all the other packages
+  * accept repository URLs with small errors
+  * clear button in search box #455
+  * increase the number of download threads to 10
+
+## NpackdCL ##
+  * support adding command line tools to PATH
+  * JSON output for the commands
+  * better debug output
+  * use a job for running processes. This allows closing all child processes at once.
+  * detect Python
+  * delete packages from the repository that are neither installed nor installable
+  * fail if a download returns a file that is smaller than expected
+  * "set-install-dir" without arguments
+  * "update --versions"
+  * C++11
+  * bugfix: "Premature end of the download" does not work for HTTP HEAD
+  * bugfix: some HTTP error messages are overridden by "Cancelled by the user"
+  * bugfix: error 12150 on Windows 2003 downloading file
+  * bugfix: CSIDL_WINDOWS does not return the system Windows directory if under Terminal Services
+
+## Repository format ##
+  * <cmd-file> definition for command line tools
+  * relative URLs
+
 # 1.21 #
 
 ## Npackd ##
