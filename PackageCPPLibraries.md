@@ -20,10 +20,10 @@ Please use the values from the following lists to create such suffixes (in this 
 
 Platforms:
   * x86\_64 - 64 bit binaries in MinGW-w64
-  * i686 - 32 bit binaries in MinGW or MinGW-w64 (default, can be omitted)
-  * win32 - 32 bit binaries in Visual C++ (default, can be omitted)
+  * i686 - 32 bit binaries in MinGW or MinGW-w64
+  * win32 - 32 bit binaries in Visual C++
   * amd64 - 64 bit binaries in Visual C++
-  * ia32 - 32 bit binaries in Intel Composer (default, can be omitted)
+  * ia32 - 32 bit binaries in Intel Composer
   * intel64 - 64 bit binaries in Intel Composer
   * other suffixes as defined by different compilers
 
@@ -47,12 +47,12 @@ Compiler versions examples:
   * sdk_7 - Windows SDK 7.0 C++ compiler
   * sdk_7.1 - Windows SDK 7.1 C++ compiler
 
-A build option should be specified in form <option>_is_<value>. For yes/no options
-the value and "_is_" should be omitted. The options should appear in alphabetical order. If the amount of options does not allow to put them all in the package name, 
+A build option should be specified in form <option>_<value>. For yes/no options
+the value should be omitted. The options should appear in alphabetical order. If the amount of options does not allow to put them all in the package name, 
 consider describing the list of options in the package description and create 
 a new option name that would combine other options.
 
-Example: qt-dev-i686-w64_4.9.2-opengl_desktop-opensource-qt_freetype- -qt_sql_sqlite-release-static-style_is_windows
+Example: qt-dev-i686-w64_4.9.2-opengl_desktop-opensource-qt_freetype- -qt_sql_sqlite-release-static-style_windows
   
 Standard names for compiler specific options:
   * Visual C++ specific: "mt" - causes your application to use the multi-threaded and DLL-specific version of the run-time library
@@ -67,8 +67,14 @@ Static or dynamic library loading:
   * static - static build
   * dynamic - dynamic loading libraries (default, can be omitted)
 
-Example: xapian-dev
-Example 2: qt-dev-i686-w64-debug-static
+Example: qt-dev-i686-w64-debug-static
+
+The package should contain a directory "src" with the sources, the directory
+"include" with headers and "bin" where the library code should be placed. The
+library should have the same name as the library without any options or
+compiler settings and the extension used by the compiler.
+
+Example: "bin\zlib.a"
 
 ## Binaries ##
 
