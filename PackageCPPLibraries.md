@@ -14,7 +14,7 @@ Example: quazip-source
 
 A development library in C++ normally contain `.h` files in the `include` directory and `.a` and `.dll` files in the `bin` directory. The suffix `-dev` should also be used for complete development environments for programs to simplify initial setup including all the dependent libraries and necessary tools (compilers, profilers, etc.). The development libraries should form a tree of dependencies with other development libraries.
 
-The created binaries are compiler and platform dependent. Please use the `-dev-<platform>-<compiler>-<build options>` suffix for the name of the development library.
+The created binaries are compiler and platform dependent. Please use the `-dev-<platform>-<compiler and its version>-<build options>` suffix for the name of the development library.
 
 Please use the values from the following lists to create such suffixes (in this order):
 
@@ -32,27 +32,36 @@ Although this should not change anything for most of the end-users CPUs, it is i
 Compilers:
   * mingw32 - MinGW
   * w64 - MinGW-w64
-  * vc6 - Visual Studio 98 (VC6)
-  * vc7 - Visual Studio 2002
-  * vc7\_1 - Visual Studio 2003
-  * vc8 - Visual Studio 2005
-  * vc9 - Visual Studio 2008
-  * vc10- Visual Studio 2010
-  * vc11- Visual Studio 2012
-  * vc12- Visual Studio 2013
-  * sdk6 - Windows SDK 6.0 C++ compiler
-  * sdk7 - Windows SDK 7.0 C++ compiler
-  * sdk7\_1 - Windows SDK 7.1 C++ compiler
+  * vc - Visual Studio 98 (VC6)
+  * sdk - Windows SDK C++ compiler
 
-Compiler specific suffixes:
-  * Visual C++ specific: mt - causes your application to use the multi-threaded and DLL-specific version of the run-time library
-  * Visual C++ specific: md - causes your application to use the multi-threaded, static version of the run-time library
+Compiler versions examples:
+  * w64_4.9.2 - MinGW-w64 4.9.2
+  * vc_7 - Visual Studio 2002
+  * vc_7.1 - Visual Studio 2003
+  * vc_8 - Visual Studio 2005
+  * vc_9 - Visual Studio 2008
+  * vc_10- Visual Studio 2010
+  * vc_11- Visual Studio 2012
+  * vc_12- Visual Studio 2013
+  * sdk_7 - Windows SDK 7.0 C++ compiler
+  * sdk_7.1 - Windows SDK 7.1 C++ compiler
+
+A build option should be specified in form <option>_is_<value>. For yes/no options
+the value and "_is_" should be omitted. The options should appear in alphabetical order. If the amount of options does not allow to put them all in the package name, 
+consider describing the list of options in the package description and create 
+a new option name that would combine other options.
+
+Example: qt-dev-i686-w64_4.9.2-opengl_desktop-opensource-qt_freetype- -qt_sql_sqlite-release-static-style_is_windows
+  
+Standard names for compiler specific options:
+  * Visual C++ specific: "mt" - causes your application to use the multi-threaded and DLL-specific version of the run-time library
+  * Visual C++ specific: "md" - causes your application to use the multi-threaded, static version of the run-time library
   * Visual C++ specific: see http://msdn.microsoft.com/en-us/library/2kzt1wy3(v=vs.110).aspx
 
 Different set of compiler or linker options:
   * release - release build (default, can be omitted)
   * debug - debug build
-  * other user defined suffixes
 
 Static or dynamic library loading:
   * static - static build
