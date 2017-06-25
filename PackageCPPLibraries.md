@@ -31,7 +31,10 @@ Although this should not change anything for most of the end-users CPUs, it is i
 
 Compilers:
   * mingw32 - MinGW
-  * w64 - MinGW-w64
+  * w64_dw2_posix - MinGW-w64, DW2, Posix threads
+  * w64_dw2_win - MinGW-w64, DW2, Windows threads
+  * w64_sjlj_posix - MinGW-w64, SJLJ, Posix threads
+  * w64_sjlj_win - MinGW-w64, SJLJ, Windows threads
   * vc - Visual Studio 98 (VC6)
   * sdk - Windows SDK C++ compiler
 
