@@ -71,10 +71,9 @@ Example: qt-dev-i686-w64-debug-static
 
 The package should contain a directory "src" with the sources, the directory
 "include" with headers and "lib" where the library code should be placed. The
-library should have the same name as the library without any options or
-compiler settings and the extension used by the compiler.
+library should have the standard name expected by the compiler.
 
-Example: "lib\libz.a"
+Example for MinGW (prefix "lib" and extension ".a"): "lib\libz.a"
 
 ## Binaries ##
 
