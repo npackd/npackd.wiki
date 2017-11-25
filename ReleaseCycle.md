@@ -39,7 +39,7 @@ On Linux:
 git log --pretty=format:"  * %s"|xclip -selection c
 
 ## Issues ##
-Mark all issues with Milestone-X.XX as FixedPleaseTest
+Mark all issues with the milestone X.XX as "please_test"
 
 ## Announcement ##
 Announce the availability of the new alpha version on Twitter and on the Forum.
