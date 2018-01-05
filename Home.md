@@ -12,6 +12,7 @@
 * [Repository format](wiki/RepositoryFormat)
 * [Repository hosting](wiki/RepositoryHosting)
 * [Using Npackd in GNU Make build scripts](wiki/UseInMake)
+* [Using Npackd with CMake build scripts](wiki/UseInCMake)
 * [Same package](wiki/SamePackage)
 * [Work items](wiki/WorkItems)
 
