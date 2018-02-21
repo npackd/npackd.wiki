@@ -1,4 +1,27 @@
-; -*-Markdown-*-
+# 1.23 #
+
+## NpackdCL ##
+ * detect installed packages by title
+ * show the list of previously used repositories in settings
+ * updated German translation by OgreTransporter
+ * stop Windows services, if necessary
+ * stop "lanmanserver" if a directory is shared
+ * better category for unknown packages previously installed via Npackd
+ * always compare full state of installed packages and save only the differences
+ * ignore possible problems with the EXE Proxy
+ * remove the code for disk scanning
+ * bugfix: non-existing directories for software installed via Npackd should be seen as an uninstallation
+ * bugfix: an installation is not cancelled if a download is cancelled
+ * bugfix: "Stop.bat" should not change the installation directory
+ * bugfix: a download fails if the MIME type header is missing
+
+## NpackdCL ##
+ * support for HTTP user name and password from the command line
+ * output the information about installed versions as JSON
+ * better handling of the debug output
+
+## Repository format ##
+ * no changes
 
 # 1.22 #
 
