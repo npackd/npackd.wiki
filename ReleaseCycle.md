@@ -52,8 +52,8 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
   * update the NpackdCL installation command on https://github.com/tim-lebedkov/npackd-cpp
   * change the downloads page https://github.com/tim-lebedkov/npackd/wiki/Downloads
   * remove the "pre-release" mark at https://github.com/tim-lebedkov/npackd-cpp/releases/edit/version_1.21.6
-  * update Menu.html and Carousel.html in NpackdWeb
-  * mark the Npackd 32/64 bit and NpackdCL packages on npackd.appspot.com as "stable"
+  * update Carousel.html in NpackdWeb
+  * mark the Npackd 32/64 bit and NpackdCL packages on npackd.appspot.com as "stable" or "stable64"
   * close the issues
   * post to Twitter and to the forum
   * post a "What is new in X.XX" article on dzone.com
