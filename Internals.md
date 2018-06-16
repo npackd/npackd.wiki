@@ -67,8 +67,8 @@ The removal of a single package follows this procedure:
 If the file ".Npackd\Stop.bat" exists, it will be executed to stop the package.
 If the exit code is not equal to zero, the removal fails. If the 
 ".Npackd\Stop.bat" script does not exist, Npackd tries to close top-level
-windows, disconnect users from the Windows file shares and kill processes. Which
-actions are allowed can be configured.
+windows, disconnect users from the Windows file shares, send Ctrl+C 
+and kill processes. Which actions are allowed can be configured.
 
 ## Menu shortcuts ##
 
