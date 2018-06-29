@@ -1,8 +1,6 @@
 # New Npackd GUI/command line release #
 
-  * Change the version number in wpmcpp\version.txt
   * update version number in appveyor.yml
-  * update version number in wpmcpp\src\wpmcpp.rc
 
 ## Translations ##
   * update translations
