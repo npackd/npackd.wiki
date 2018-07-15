@@ -6,10 +6,9 @@
   * update translations
 
 ## Tests ##
-  * unit tests in npackdcl.exe
-  * wpmcpp\TestCases.txt
-  * npackdcl\ftests with administrator privileges
-  * Run Dr. Memory: install and remove AbiWord
+  * check continuous integration test results
+  * npackdg\TestCases.txt
+  * Run Dr. Memory: install and remove AbiWord "C:\Program Files (x86)\Dr._Memory\bin64\drmemory.exe"   -no_follow_children -report_leak_max 100000 -no_callstack_use_top_fp -- npackdg.exe
 
 ## Versioning ##
 Tag the version in Git, commit, push. The binaries will be automatically uploaded to Github. Publish the release at Github as a "draft".
