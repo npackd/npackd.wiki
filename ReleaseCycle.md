@@ -11,7 +11,7 @@
   * Run Dr. Memory: install and remove AbiWord "C:\Program Files (x86)\Dr._Memory\bin64\drmemory.exe"   -no_follow_children -report_leak_max 100000 -no_callstack_use_top_fp -- npackdg.exe
 
 ## Versioning ##
-Tag the version in Git, commit, push. The binaries will be automatically uploaded to Github. Publish the release at Github as a "draft".
+Create an **annotated** tag named "version_x.y.z" for the version in Git, commit, push. The binaries will be automatically uploaded to Github. Publish the release at Github as a "draft".
 
 ## Packages ##
 Create packages on npackd.appspot.com in the **unstable** repository for:
