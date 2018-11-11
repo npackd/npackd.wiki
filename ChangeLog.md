@@ -1,3 +1,38 @@
+# 1.24 #
+
+## Npackd ##
+ * change the minimum required Windows OS version to 7
+ * Qt 5.11 and GCC 8
+ * restart stopped services
+ * allow exporting packages to an empty existing directory
+ * search for categories
+ * dialog for choosing an installation directory
+ * do not download the same file multiple times if a request is already in progress
+ * cache download sizes
+ * use HTTP GET to find out the size of a file if HEAD is not supported
+ * do not use .NpackdTrash anymore
+ * bugfix: avoid access violations on shutdown
+ * bugfix: show title for sub-tasks while deleting a directory
+ * bugfix: wrong name for the translation file
+
+## NpackdCL ##
+ * support for HTTP proxy authentication
+ * "ncl search --status=updateable"
+ * "ncl remove-scp" for removing software from the Windows Control Panel
+ * cmd.exe script output for "ncl path"
+ * handle Ctrl+C and similar events on the command line
+ * "ncl path" for multiple packages
+ * JSON output for "ncl path"
+ * send Ctrl+C to console programs
+ * bugfix: installations may ignore --file
+ * bugfix: do not use "safe" updates from the command line
+ * bugfix: multiple packages with the same short name should generate an error
+ * bugfix: unknown packages do not generate errors
+ * bugfix: "ncl path" is slow for non-admins
+
+## Repository format ##
+ * no changes
+ 
 # 1.23 #
 
 ## NpackdCL ##
