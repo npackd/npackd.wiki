@@ -14,7 +14,7 @@
 Create an **annotated** tag named "version_x.y.z" for the version in Git, commit, push. The binaries will be automatically uploaded to Github. Publish the release at Github as a "draft".
 
 ## Packages ##
-Create packages on npackd.appspot.com in the **unstable** repository for:
+Create packages on npackd.org in the **unstable** repository for:
   * Npackd 32 bit
   * Npackd 64 bit
   * NpackdCL
@@ -45,22 +45,21 @@ Announce the availability of the new alpha version on Twitter and on the Forum.
 If no significant bugs are found during 2 weeks, promote the version to a beta.
 
 ## Final ##
-If no significant bugs are found during 4 weeks after the beta release, promote the version to a stable and move the packages to the stable repository.
+If no significant bugs are found during 4 weeks after the beta release, promote the version to a stable.
   * update the NpackdCL installation command on https://github.com/tim-lebedkov/npackd-cpp
-  * change the downloads page https://github.com/tim-lebedkov/npackd/wiki/Downloads
   * remove the "pre-release" mark at https://github.com/tim-lebedkov/npackd-cpp/releases/edit/version_1.21.6
   * update Carousel.html in NpackdWeb
-  * mark the Npackd 32/64 bit and NpackdCL packages on npackd.appspot.com as "stable" or "stable64"
+  * mark the Npackd 32/64 bit and NpackdCL packages on npackd.org as "stable" or "stable64"
   * close the issues
   * post to Twitter and to the forum
   * post a "What is new in X.XX" article on dzone.com
   * upload a screencast with the overview of new features to YouTube
-    * replace the screencast on npackd.appspot.com
+    * replace the screencast on npackd.org
     * post the link on Twitter
     * post the link on the forum
     * post the link on dzone.com
 
-# Update for packages on npackd.appspot.com #
+# Update for packages on npackd.org #
   * create newest versions for all packages
   * backup the data from https://ah-builtin-python-bundle-dot-npackd.appspot.com/_ah/datastore_admin?app_id=npackd 
       to the bucket npackd-backup.
