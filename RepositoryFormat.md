@@ -59,9 +59,9 @@ The root element should be named **root** and can contain **package** and **vers
 
 ### IDs ###
 IDs are used at different places in the repository XML: as full internal package
-names, internal license names or package tags. Each ID is prefixed with a
-reversed domain name of the software vendor.
-The last part of the ID is the name of the item in camel case.
+names, internal license names or package tags. Each ID could be prefixed with a
+reversed domain name of the software vendor. The default repositories should not
+use prefixes, if possible. The last part of the ID is the name of the item in camel case.
 IDs cannot contain start or end with a dot or contain two dots consecutively.
 The parts of an ID cannot start or end with a dash or contain two dashes
 consecutively. Valid characters for the package name parts are:
