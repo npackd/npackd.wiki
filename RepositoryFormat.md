@@ -97,14 +97,6 @@ The **name** attribute is mandatory and is an ID.
     <!-- (since 1/Npackd 1.7.0) optional one-line name of the Application -->
     <title>The Buggy Editor</title>
 
-	<!--
-		(since 3.5/Npackd 1.25) architecture of the package. The possible
-		values are "i686", "x86_64" and "any". This tag is optional.
-		The default value is "any". "x86_64" packages cannot be installed on
-		32-bit operating systems.
-	-->
-	<arch>i686</arch>
-
     <!-- 
         (since 1/Npackd 1.9.0) an optional web page URL for package 
         description. The same value can be supplied using
