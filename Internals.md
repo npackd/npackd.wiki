@@ -43,7 +43,7 @@ installation failed. In the latter case Npackd deletes the whole directory and
 presents the script log to the user. If multiple packages are installed in
 parallel, only one installation script is running at any moment. 
 
-## Menu shortcuts ##
+## Start menu shortcuts ##
 
 In the last installation step shortcuts in the Windows start menu are created,
 if defined for the package version. If the target file for a shortcut does not
@@ -70,7 +70,7 @@ If the exit code is not equal to zero, the removal fails. If the
 windows, disconnect users from the Windows file shares, send Ctrl+C 
 and kill processes. Which actions are allowed can be configured.
 
-## Menu shortcuts ##
+## Start menu shortcuts ##
 
 All Windows start menu shortcuts pointing to files in the package directory are
 deleted. Any errors during this process are ignored.
@@ -117,4 +117,12 @@ are detected and marked as installed in the Windows registry.
 
 Npackd does not support nested installation directories for packages. If such
 directories are detected, the nested packages are marked as not installed.
+
+# Building packages #
+
+Since Npackd 1.25 it is possible to build packages. This is normally used to
+compile programs from source. The command "ncl build" can be used to build a
+package. A new empty directory will be created and the file ".Npackd\Build-XXX.bat"
+will be executed in the newly created directory. Here "XXX" is the name of the
+package that should be built.
 
