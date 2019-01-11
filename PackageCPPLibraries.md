@@ -7,8 +7,8 @@ There are three types of C++/C packages:
 
 ## Source code ##
 
-Please use the suffix `-source` for source code libraries.
-Example: quazip-source
+Please use the suffix `-dev` for source code libraries.
+Example: quazip-dev
 
 ## Development libraries ##
 
