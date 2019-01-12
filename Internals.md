@@ -122,7 +122,8 @@ directories are detected, the nested packages are marked as not installed.
 
 Since Npackd 1.25 it is possible to build packages. This is normally used to
 compile programs from source. The command "ncl build" can be used to build a
-package. A new empty directory will be created and the file ".Npackd\Build-XXX.bat"
-will be executed in the newly created directory. Here "XXX" is the name of the
-package that should be built.
-
+package. A new empty directory will be created and the file ".Npackd\Build.bat"
+will be executed from the newly created directory. The environment variable
+"NPACKD_PACKAGE_DIR" will point to the directory where the source package is
+installed and "NPACKD_OUTPUT_PACKAGE" will contain the name of the output
+package.
