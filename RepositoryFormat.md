@@ -340,7 +340,8 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
     <!--
         (since 2.1) package detection by SHA1 check sum of a file. If
         multiple detect-file tags are present, all files must match 
-        for the package to be detected.
+        for the package to be detected. This is deprecated since 3.4/Npackd 1.24 
+		without a replacement.
     -->
     <detect-file>
         <!-- relative file path -->
