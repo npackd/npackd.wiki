@@ -1,3 +1,4 @@
+ * The default repositories hosted at http://www.npackd.org should not use prefixes, if possible.
 ## Introduction ##
 
 A repository consists of a single XML file that can be placed on a HTTP server. The file contains package and package version descriptions and references the packages using URLs. This makes at possible to create a software compilation repository with packages from different software vendors.
@@ -30,7 +31,7 @@ The root element should be named **root** and can contain **package** and **vers
         Npackd 1.19 implements the version 3.2 of the specification.
         Npackd 1.20 implements the version 3.3 of the specification.
         Npackd 1.22 ... 1.24 implement the version 3.4 of the specification.
-		Npackd 1.25 implements the version 3.5 of the specification.
+        Npackd 1.26 implements the version 3.5 of the specification.
     -->
     <spec-version>3.5</spec-version>
 
@@ -61,12 +62,19 @@ The root element should be named **root** and can contain **package** and **vers
 ### IDs ###
 IDs are used at different places in the repository XML: as full internal package
 names, internal license names or package tags. Each ID could be prefixed with a
-reversed domain name of the software vendor. The default repositories should not
-use prefixes, if possible. The last part of the ID is the name of the item in camel case.
-IDs cannot contain start or end with a dot or contain two dots consecutively.
+reversed domain name of the software vendor. The last part of the ID is the name of the 
+item in lower case separated with dashes. IDs cannot contain start or end with a 
+dot or contain two dots consecutively.
 The parts of an ID cannot start or end with a dash or contain two dashes
 consecutively. Valid characters for the package name parts are:
 '-', '0'...'9', 'A'...'Z', `'_'`, 'a'..'z' and other Unicode letters.
+
+ * Do not use prefixes, if possible. Example: "blender" is right, "com.blender.blender" is wrong.
+ * Please consult https://repology.org/projects/ if choosing a name for a new package.
+ * A package name should not contain the name of the vendor. Example: com.mycompany.office is right, but com.mycompany.mycompany-office is wrong.
+ * A package name should not contain the "www" suffix. Example: com.mycompany.office is right, com.mycompany.www.office is wrong.
+ * See [PackageCPPLibraries](PackageCPPLibraries.md) for how C and C++ libraries should be packaged.
+
 
 ### The license element ###
 
@@ -74,7 +82,7 @@ consecutively. Valid characters for the package name parts are:
 <!--
     the *name* attribute is mandatory and contains the ID of the license.     
 -->
-<license name="org.gnu.GPLv3">
+<license name="gplv3">
     <!-- (since 2.1/Npackd 1.15) optional one-line title of the license -->
     <title>GPLv3</title>
 
@@ -93,7 +101,7 @@ consecutively. Valid characters for the package name parts are:
 The **name** attribute is mandatory and is an ID.
 
 ```XML
-<package name="com.example.buggy-text-editor">
+<package name="buggy-text-editor">
     <!-- (since 1/Npackd 1.7.0) optional one-line name of the Application -->
     <title>The Buggy Editor</title>
 
@@ -121,7 +129,7 @@ The **name** attribute is mandatory and is an ID.
     <icon>http://www.example.com/BuggyTextEditor/icon.png</icon>
 
     <!-- (since 2) optional license name -->
-    <license>org.gnu.GPLv3</license>
+    <license>gplv3</license>
 
     <!-- 
         (since 3.1/Npackd 1.18) a category. The possible sub-categories should 
@@ -130,8 +138,11 @@ The **name** attribute is mandatory and is an ID.
         See also the list of recommended categories below.
         Implementation note: Npackd 1.18 only supports one category element per package
         and only up to 2 category levels.
+		(since 3.5/Npackd 1.26) "rel" attribute is new and can contain either
+		"default" for categories or "tag" for a tag.
     -->
-    <category>Text/Editor</category>
+    <category rel="default">Text/Editor</category>
+    <category rel="tag">end-of-life</category>
 
     <!-- 
         (since 3.3/Npackd 1.20) this tag is optional. The tag "link" creates a 
@@ -177,28 +188,10 @@ List of recommended categories:
   * Tools: tools (applications that help users to accomplish a specific task, such as calculators)
   * Video: video (creating or viewing videos, subscription movie services, remote controls, etc.)
 
-### Package naming rules ###
-
-Since April 2013 the recommended naming scheme was changed from camel cased
-identifiers like QuaZIPSource to all lowercase separated by dashes like
-quazip-source. Additionally the default repositories hosted at
-https://npackd.appspot.com started to use empty domain
-prefix which is now reserved for the default repositories.
-
-For the most open source projects the domain already contains the name of the project and the package name will contain this twice.
-
-Example: com.blender.blender is right, com.blender is wrong.
-
-A package name should not contain the name of the vendor.
-
-Example: com.microsoft.windows is right, but com.microsoft.microsoftWindows is wrong.
-
-A package name should not contain the "www" suffix.
-
-Example: com.blender.blender is right, com.blender.www.blender is wrong.
-
-See [PackageCPPLibraries](PackageCPPLibraries.md) for how C and C++ libraries should be packaged.
-
+### Categories ###
+List of recommended tags:
+  * end-of-life: the development was stopped. There will be no new versions of this package.
+  
 ### The version element ###
 
 Each package version tag must have a **name** attribute for the version number and a **package** attribute that references a previously defined package. Only numeric version numbers are supported. You will have to change "1.2b" for example to "1.2.2" or similar. For beta or alpha versions the "999" prefix can be used. For example "2.55beta" can be expressed as "2.54.999.1". An attribute **type** can have one of the two values **one-file** or **zip** (default value).
