@@ -138,11 +138,14 @@ The **name** attribute is mandatory and is an ID.
         See also the list of recommended categories below.
         Implementation note: Npackd 1.18 only supports one category element per package
         and only up to 2 category levels.
-		(since 3.5/Npackd 1.26) "rel" attribute is new and can contain either
-		"default" for categories or "tag" for a tag.
+	-->
+    <category>Text/Editor</category>
+	
+	<!--
+        (since 3.5/Npackd 1.26) a tag (an ID). See below for the list of
+		standard tags.
     -->
-    <category rel="default">Text/Editor</category>
-    <category rel="tag">end-of-life</category>
+    <tag>end-of-life</tag>
 
     <!-- 
         (since 3.3/Npackd 1.20) this tag is optional. The tag "link" creates a 
