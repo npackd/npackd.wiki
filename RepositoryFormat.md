@@ -102,11 +102,11 @@ The **name** attribute is mandatory and is an ID.
 
 ```XML
 <package name="buggy-text-editor">
-    <!-- (since 1/Npackd 1.7.0) optional one-line name of the Application -->
+    <!-- (since 1/Npackd 1.7.0) [0..1] optional one-line name of the Application -->
     <title>The Buggy Editor</title>
 
     <!-- 
-        (since 1/Npackd 1.9.0) an optional web page URL for package 
+        (since 1/Npackd 1.9.0) [0..1] an optional web page URL for package 
         description. The same value can be supplied using
         the <link rel="homepage" href="..."/> tag.
         
@@ -115,11 +115,11 @@ The **name** attribute is mandatory and is an ID.
      -->
     <url>http://www.example.com/BuggyTextEditor.html</url>
 
-    <!-- (since 1/Npackd 1.9.0) an optional description (multiline) -->
+    <!-- (since 1/Npackd 1.9.0) [0..1] an optional description (multiline) -->
     <description>the most buggy editor</description>
 
     <!--
-        (since 2) optional URL for the package icon. Only .png icons are supported.
+        (since 2) [0..1] optional URL for the package icon. Only .png icons are supported.
         The usual size is 32x32 pixels. The same value can be supplied using
         the <link rel="icon" href="..."/> tag.
         
@@ -132,9 +132,8 @@ The **name** attribute is mandatory and is an ID.
     <license>gplv3</license>
 
     <!-- 
-        (since 3.1/Npackd 1.18) a category. The possible sub-categories should 
-        be separated by
-        a slash "/". Multiple categories are allowed for the same package.
+        (since 3.1/Npackd 1.18) [0..n] category. The possible sub-categories should 
+        be separated by  a slash "/". 
         See also the list of recommended categories below.
         Implementation note: Npackd 1.18 only supports one category element per package
         and only up to 2 category levels.
@@ -142,10 +141,16 @@ The **name** attribute is mandatory and is an ID.
     <category>Text/Editor</category>
 	
 	<!--
-        (since 3.5/Npackd 1.26) a tag (an ID). See below for the list of
+        (since 3.5/Npackd 1.26) [0..n] a tag (an ID). See below for the list of
 		standard tags.
     -->
     <tag>end-of-life</tag>
+
+	<!--
+        (since 3.5/Npackd 1.26) [0..1] number of stars. Each user can assign a 
+		star to a package marking it as his favorite.
+    -->
+    <stars>12</stars>
 
     <!-- 
         (since 3.3/Npackd 1.20) this tag is optional. The tag "link" creates a 
