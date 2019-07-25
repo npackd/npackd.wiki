@@ -1,7 +1,8 @@
 # Introduction #
 
 Npackd was built from the beginning to make the hosting of repositories as easy
-as possible with minimal requirements to the hosting infrastructure. The second idea was to allow alternative implementations using the same repository format.
+as possible with minimal requirements to the hosting infrastructure. 
+The second idea was to allow alternative implementations using the same repository format.
 This document describes the most important internal processes in the Npackd
 implementation.
 
@@ -117,6 +118,14 @@ are detected and marked as installed in the Windows registry.
 
 Npackd does not support nested installation directories for packages. If such
 directories are detected, the nested packages are marked as not installed.
+
+## NpackdDetected directory ##
+
+For some detected packages it is impossible to find out the installation directory.
+For these packages directories under "C:\Program Files\NpackdDetected" are
+created and the corresponding ".Npackd\Uninstall.bat" script is written.
+This makes it possible to handle detected packages in the same way as installed
+via Npackd.
 
 # Building packages #
 
