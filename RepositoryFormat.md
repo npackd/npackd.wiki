@@ -75,6 +75,9 @@ consecutively. Valid characters for the package name parts are:
  * A package name should not contain the "www" suffix. Example: com.mycompany.office is right, com.mycompany.www.office is wrong.
  * See [PackageCPPLibraries](PackageCPPLibraries.md) for how C and C++ libraries should be packaged.
 
+### Supported image formats ###
+At least PNG should be supported. Npackd also supports the following formats: 
+"bmp", "cur", "gif", "icns", "ico", "jpeg", "jpg", "pbm", "pgm", "png", "ppm", "tga", "tif", "tiff", "wbmp", "webp", "xbm", "xpm".
 
 ### The license element ###
 
@@ -119,7 +122,7 @@ The **name** attribute is mandatory and is an ID.
     <description>the most buggy editor</description>
 
     <!--
-        (since 2) [0..1] optional URL for the package icon. Only .png icons are supported.
+        (since 2) [0..1] optional URL for the package icon.
         The usual size is 32x32 pixels. The same value can be supplied using
         the <link rel="icon" href="..."/> tag.
         
@@ -160,13 +163,15 @@ The **name** attribute is mandatory and is an ID.
         - "homepage"  an optional web page for package description. It is 
             recommended to use the "url" tag instead for backward compatibility. 
             Npackd only supports one home page per package.
-        - "icon" package icon. Only .png icons are supported. The usual size is
+        - "icon" package icon. The usual size is
             32x32 pixels. It is recommended to use the "icon"
             tag instead for backward compatibility. Implementation note: Npackd
             only can use one icon in the UI.
         - "changelog" web page for the package change log. Npackd only supports
             one change log per package.
-        - "screenshot" PNG screen shot. Multiple screen shots are allowed.
+        - "screenshot" screen shot. Multiple screen shots are allowed.
+        - (since 3.5/Npackd 1.26) "bugs" issue tracker where you can see and 
+		    possibly file bugs and enhancements.
         The attribute "href" is mandatory and should contain a valid URL to the
         resource.
         
@@ -177,6 +182,7 @@ The **name** attribute is mandatory and is an ID.
     <link rel="icon" href="http://www.example.com/BuggyTextEditor/icon.png"/>
     <link rel="changelog" href="http://www.example.com/BuggyTextEditor/ChangeLog.html"/>
     <link rel="screenshot" href="http://www.example.com/BuggyTextEditor/Screen.png"/>
+    <link rel="bugs" href="http://www.example.com/issues"/>
 </package>
 ```
 
