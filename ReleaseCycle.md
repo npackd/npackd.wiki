@@ -61,8 +61,10 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
 
 # Update for packages on npackd.org #
   * create newest versions for all packages
-  * backup the data from https://ah-builtin-python-bundle-dot-npackd.appspot.com/_ah/datastore_admin?app_id=npackd 
-      to the bucket npackd-backup.
+  * backup the data from from www.npackd.org:
+    * gcloud config set project npackd
+	* gcloud auth login
+	* gcloud datastore export --namespaces="(default)" gs://npackd-backup
   * backup the package binaries from http://files.npackd.org
   * backup the package binaries from https://github.com/tim-lebedkov/packages/releases
 
