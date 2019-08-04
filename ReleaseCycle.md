@@ -23,7 +23,7 @@ Create packages on npackd.org in the **unstable** repository for:
 Update Npackd and NpackdCL to the newest version on all available servers.
 
 ## Update the npackd project on Github ##
-Change the Appveyor scripts in npackd-cpp, npackd-scripts, npackd to use the newest version of NpackdCL.
+Change the Appveyor scripts in npackd-cpp, npackd to use the newest version of NpackdCL.
 
 ## bit.ly ##
 Create a bit.ly link, e.g. http://bit.ly/npackdcl-1_17_9
