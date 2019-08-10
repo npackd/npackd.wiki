@@ -1,3 +1,41 @@
+# 1.25 #
+
+## Npackd ##
+ * more precise detection using only whole words and only the title
+ * show all missing dependencies in "Check dependencies"
+ * right align the download size column
+ * check for missing dependencies before adding, removing or updating packages and adding them, if necessary
+ * "Check dependencies" action
+ * ignore "mozilla" in package titles (detection)
+ * use .zip-repositories by default
+ * more stop words for detecting packages
+ * detect Windows updates and correct Windows version > 7 that was detected by Npackd 1.24 and earlier as 6.x
+ * find a better package before searching for nested directories making "Cannot handle nested directories" appear less often
+ * handle the KBXXXXXXX packages
+ * different background for different message frame types
+ * better job messages
+ * a small workaround for a change (bug?) in Qt cell text painting
+ * bugfix: installing a package shows wrong progress at some point
+ * bugfix: close .xml file from a .zip repository
+ * bugfix: HTTP cache should not be used on F5
+ * bugfix: invalid paths to the resource file
+ * bugfix: detection does not see "64 BIT" as x86-64
+ * bugfix: uninstalled Windows package still not removed from the Windows registry
+ * bugfix: if a better package is found during detection, but a version is not known, nothing is detected
+
+## NpackdCL ##
+ * output location for package versions (JSON/XML)
+ * better debug output for package detection
+ * --noconfirm
+ * "ncl build" for building packages (e.g. from source)
+ * remove = from the parameters
+ * -l option for user level installations
+ * bugfix: "ncl remove-scp" uses corrected package titles
+ * bugfix: "ncl search" should not filter by status by default
+
+## Repository format ##
+ * no changes
+
 # 1.24 #
 
 ## Npackd ##
