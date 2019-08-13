@@ -14,24 +14,23 @@ How to setup a VM for Npackd development (e.g. under Linux):
    "System", "Processor", set to 8 CPUs
    "Audio", "Extended", check "Audio output"
 - VBoxManage clonehd --format VDI MSEdge\ -\ Win10-disk002.vmdk MSEdge\ -\ Win10-disk002.vdi
-- resize the disk in VirtualBox to 100 GiB
+- resize the disk in VirtualBox to 100 GiB ("Tools", "Hard disks", "Properties")
 - Start the VM. Password for IEUser is Passw0rd!, Change password. 
 - (optional) Start netplwiz, disable password on login.
 - (optional) change the desktop resolution to 1280x960
 - (optional) Disable and enable bidirectional clipboard in VirtualBox under "Devices", "Common clipboard"
 - (optional) Start "Region & language" settings, change the language, restart the VM
-- Start Edge, navigate to www.npackd.org, download and install Npackd
-- Start Npackd, add https://www.npackd.org/rep/recent-xml and 
-   https://www.npackd.org/rep/zip?tag=unstable, 
-   https://www.npackd.org/rep/zip?tag=libs to the list of repositories, 
-   enable all ways to close a program, install NpackdCL
 - Start cmd.exe as administrator
-    ncl add -p windows10debloater -p qt-creator64 -p com.microsoft.ProcessExplorer -p org.7-zip.SevenZIP64 -p com.advancedinstaller.AdvancedInstallerFreeware
-	ncl add -p astrogrep -p dbeaver64 -p drmemory -p firefox64 -p com.googlecode.gitextensions.GitExtensions -p kdiff3-64 -p com.lockhunter.LockHunter64 -p notepadpp64 -p com.nokia.QtCreator
+    msiexec.exe /qb- /i http://bit.ly/npackdcl64-1_25
+	set path=c:\Program Files\NpackdCL;%path%
+	ncl set-repo -u https://www.npackd.org/rep/zip?tag=libs -u https://www.npackd.org/rep/zip?tag=stable -u https://www.npackd.org/rep/zip?tag=stable64
+	ncl detect
+    ncl add -p com.googlecode.windows-package-manager.Npackd64 -p windows10debloater -p qt-creator64 -p com.microsoft.ProcessExplorer -p org.7-zip.SevenZIP64 -p com.advancedinstaller.AdvancedInstallerFreeware
+	ncl add -p astrogrep -p dbeaver64 -p drmemory -p firefox64 -p com.googlecode.gitextensions.GitExtensions -p kdiff3-64 -p com.lockhunter.LockHunter64 -p notepadpp64
 	ncl add -p org.cmake.CMake -p quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static
--	Start PowerShell as administrator
+- (optional) Start PowerShell as administrator
 	Set-ExecutionPolicy Unrestricted -Force
-	Windows10DebloaterGUI.ps1
+	.\Windows10DebloaterGUI.ps1
 	Select all packages on the left
 	Click "Remove selected Bloatware packages"
 	Click "Remove extra packages besides the default Bloatware"
@@ -39,18 +38,29 @@ How to setup a VM for Npackd development (e.g. under Linux):
 	Click "Remove registry keys associated with Bloatware"
 - Download MSYS2 64 bit from http://www.msys2.org/ and install into C:\msys64
 - Start MSYS64
-	pacman -Syu
-	pacman -Su
+	pacman -Syu --noconfirm
+	pacman -Su --noconfirm
 	pacman -S mingw-w64-x86_64-toolchain
 	pacman -S --noconfirm mingw-w64-x86_64-libtool mingw64/mingw-w64-x86_64-jasper mingw64/mingw-w64-x86_64-qt5-static mingw64/mingw-w64-x86_64-icu
 - Start Git Extensions and configure "C:\Program Files\KDiff3_64_bit\kdiff3.exe" as diff and merge tool,
     tim.lebedkov@gmail.com as the email and tim-lebedkov as user name.
 	Clone https://github.com/tim-lebedkov/npackd-cpp.git to C:\Users\IEUser\Documents\npackd-cpp
-- Start Qt Creator as administrator, create Qt kit
-	remove C:\Program Files\OpenSSH\bin; from the PATH environment variable in the project build settings
-	set QUAZIP_ROOT CMake directory variable
+- configure
+	set path=C:\msys64\mingw64\bin;C:\Program Files\CMake\bin
+	set qtdir =C:/msys64/mingw64/qt5-static
+	set CMAKE_INCLUDE_PATH=C:\Program Files\QuaZIP_dev_x86_64_w64_SEH_Posix_Threads_8.2_Qt_5.12_static\include
+	set CMAKE_LIBRARY_PATH=C:\Program Files\QuaZIP_dev_x86_64_w64_SEH_Posix_Threads_8.2_Qt_5.12_static\lib
+	set CMAKE_PREFIX_PATH=C:\msys64\mingw64\x86_64-w64-mingw32
+	cd c:\builds
+	mkdir npackd-minsizerel
+	cd npackd-minsizerel
+	cmake C:\Users\IEUser\Documents\npackd-cpp -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=MinSizeRel
+- (optional) Start Qt Creator as administrator, create Qt kit
+	"File"/"Manage sessions"/"Reload session on startup"
+    "File"/"Open file or project"/"CMakeLists.txt"
+	"Projects"/"Import existing build" in Qt creator, choose "C:\builds\npackd-minsizerel"
+	Change the build environment variable "QTDIR" to "C:\msys64\mingw64\qt5-static"
 	add -j 8 to the CMake build tool parameters
-	File/Manage sessions/Reload session on startup
 - (optional, if you want to profile Npackd with Very Sleepy)
     ncl add -p visual-studio-community -p very-sleepy -p cv2pdb
 	start Visual Studio Installer, add C++ development and restart the computer
