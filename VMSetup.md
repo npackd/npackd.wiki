@@ -47,7 +47,6 @@ How to setup a VM for Npackd development (e.g. under Linux):
 	Clone https://github.com/tim-lebedkov/npackd-cpp.git to C:\Users\IEUser\Documents\npackd-cpp
 - configure
 	set path=C:\msys64\mingw64\bin;C:\Program Files\CMake\bin
-	set qtdir =C:/msys64/mingw64/qt5-static
 	set CMAKE_INCLUDE_PATH=C:\Program Files\QuaZIP_dev_x86_64_w64_SEH_Posix_Threads_8.2_Qt_5.12_static\include
 	set CMAKE_LIBRARY_PATH=C:\Program Files\QuaZIP_dev_x86_64_w64_SEH_Posix_Threads_8.2_Qt_5.12_static\lib
 	set CMAKE_PREFIX_PATH=C:\msys64\mingw64\x86_64-w64-mingw32
@@ -59,7 +58,6 @@ How to setup a VM for Npackd development (e.g. under Linux):
 	"File"/"Manage sessions"/"Reload session on startup"
     "File"/"Open file or project"/"CMakeLists.txt"
 	"Projects"/"Import existing build" in Qt creator, choose "C:\builds\npackd-minsizerel"
-	Change the build environment variable "QTDIR" to "C:\msys64\mingw64\qt5-static"
 	add -j 8 to the CMake build tool parameters
 - (optional, if you want to profile Npackd with Very Sleepy)
     ncl add -p visual-studio-community -p very-sleepy -p cv2pdb
