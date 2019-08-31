@@ -170,7 +170,7 @@ The **name** attribute is mandatory and is an ID.
         - "changelog" web page for the package change log. Npackd only supports
             one change log per package.
         - "screenshot" screen shot. Multiple screen shots are allowed.
-        - (since 3.5/Npackd 1.26) "bugs" issue tracker where you can see and 
+        - (since 3.5/Npackd 1.26) "issues" issue tracker where you can see the list and 
 		    possibly file bugs and enhancements.
         The attribute "href" is mandatory and should contain a valid URL to the
         resource.
@@ -182,7 +182,7 @@ The **name** attribute is mandatory and is an ID.
     <link rel="icon" href="http://www.example.com/BuggyTextEditor/icon.png"/>
     <link rel="changelog" href="http://www.example.com/BuggyTextEditor/ChangeLog.html"/>
     <link rel="screenshot" href="http://www.example.com/BuggyTextEditor/Screen.png"/>
-    <link rel="bugs" href="http://www.example.com/issues"/>
+    <link rel="issues" href="http://www.example.com/issues"/>
 </package>
 ```
 

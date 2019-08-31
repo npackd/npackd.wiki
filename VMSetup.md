@@ -62,5 +62,10 @@ How to setup a VM for Npackd development (e.g. under Linux):
 - (optional, if you want to profile Npackd with Very Sleepy)
     ncl add -p visual-studio-community -p very-sleepy -p cv2pdb
 	start Visual Studio Installer, add C++ development and restart the computer
+- (optional) profiling with GCC GProf
+    see configure, but use the following command to configure:
+	cmake -DCMAKE_CXX_FLAGS=-pg -DCMAKE_EXE_LINKER_FLAGS=-pg -DCMAKE_SHARED_LINKER_FLAGS=-pg -G "Ninja" C:\Users\IEUser\Documents\npackd-cpp
+	execute the program, e.g. "npackdcl detect"
+	gprof npackdcl.exe gmon.out > analysis.txt
 	
 	
