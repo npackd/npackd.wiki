@@ -8,29 +8,44 @@ Version 1 of the NpackdCL package always has `npackdcl.exe` in the root director
 
 Since 1.19 `ncl.exe` is distributed in the root directory with exactly the same options as `npackdcl.exe` in order to reduce typing.
 
-# Installing software #
+# Examples #
 
 The following command would install the latest available version of Python:
-`npackdcl.exe add -p org.python.Python`
+
+```
+npackdcl.exe add -p org.python.Python
+```
 
 You can also use the short package name if it is unique:
-`npackdcl.exe add -p Python`
+```
+npackdcl.exe add -p Python
+```
 
 This is how to install a particular version of Notepad++:
-`npackdcl.exe add -p notepadpp64 -v 7.8.5`
+
+```
+npackdcl.exe add -p notepadpp64 -v 7.8.5
+```
+
+Install the newest Java 7:
+
+```
+npackdcl.exe add -p com.oracle.JRE64 -r [7,8)
+```
+
+The following command would remove the newest installed version of CMake:
+
+```
+npackdcl.exe rm -p CMake
+```
 
 <!--
 TODO: 1.27: describe "ncl add -u" and "ncl update -u"
 -->
 
-# Removing software #
+# List of options for NpackdCL #
 
-The following command would remove the newest installed version of CMake:
-`npackdcl.exe rm -p CMake`
-
-# List of options for NpackdCL 1.25 #
-
-```cmd
+```
 ncl 1.25 - command line interface for the Npackd software package manager
 Usage: ncl <command> [global options] [options]
 
