@@ -21,6 +21,7 @@ How to setup a VM for Npackd development (e.g. under Linux):
 - (optional) Disable and enable bidirectional clipboard in VirtualBox under "Devices", "Common clipboard"
 - (optional) Start "Region & language" settings, change the language, restart the VM
 - Start cmd.exe as administrator
+```
     msiexec.exe /qb- /i http://bit.ly/npackdcl64-1_25
 	set path=c:\Program Files\NpackdCL;%path%
 	ncl set-repo -u https://www.npackd.org/rep/zip?tag=libs -u https://www.npackd.org/rep/zip?tag=stable -u https://www.npackd.org/rep/zip?tag=stable64
@@ -30,25 +31,31 @@ How to setup a VM for Npackd development (e.g. under Linux):
 	ncl add -p astrogrep -p dbeaver64 -p drmemory -p firefox64 -p com.googlecode.gitextensions.GitExtensions -p kdiff3-64 -p com.lockhunter.LockHunter64 -p notepadpp64 -p org.cmake.CMake
 	mkdir c:\builds\npackd-minsizerel
 	ncl add -p quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static --file c:\Builds\quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static
+```
 - (optional) Start PowerShell as administrator
+```
 	Set-ExecutionPolicy Unrestricted -Force 
 	.\Windows10DebloaterGUI.ps1
+```
 	Click "Remove all Bloatware"
 	Click "Stop Edge/PDF takeover"
 	Click "Disable telemetry/tasks"
 	Click "Remove registry keys associated with Bloatware"
 - ncl add -p msys2_64 --file c:\msys64
 - Start c:\msys64\mingw64.exe
+```
 	pacman -Syu --noconfirm
 	pacman -Su --noconfirm
 	pacman -S --noconfirm mingw-w64-x86_64-toolchain
 	pacman -S --noconfirm mingw-w64-x86_64-libtool mingw64/mingw-w64-x86_64-jasper mingw64/mingw-w64-x86_64-qt5-static mingw64/mingw-w64-x86_64-icu
 	pacman -S --noconfirm mingw-w64-x86_64-ninja
 	pacman -S --noconfirm mingw64/mingw-w64-x86_64-zstd
+```
 - Start Git Extensions and configure "C:\Program Files\KDiff3_64_bit\kdiff3.exe" as diff and merge tool,
     tim.lebedkov@gmail.com as the email and tim-lebedkov as user name.
 	Clone https://github.com/tim-lebedkov/npackd-cpp.git to C:\Users\IEUser\Documents\npackd-cpp
 - configure
+```
 	set path=C:\msys64\mingw64\bin;C:\Program Files\CMake\bin
 	set CMAKE_INCLUDE_PATH=C:\Builds\quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static\include
 	set CMAKE_LIBRARY_PATH=C:\Builds\quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static\lib
@@ -56,19 +63,24 @@ How to setup a VM for Npackd development (e.g. under Linux):
 	mkdir c:\builds\npackd-minsizerel
 	cd c:\builds\npackd-minsizerel
 	cmake C:\Users\IEUser\Documents\npackd-cpp -G "Ninja" -DCMAKE_BUILD_TYPE=MinSizeRel
+```
 - (optional) Start Qt Creator as administrator
 	"File"/"Manage sessions"/"Reload session on startup"
     "File"/"Open file or project"/"CMakeLists.txt"
 	"Projects"/"Import existing build" in Qt creator, choose "C:\builds\npackd-minsizerel"
 	Define the C++ compiler
-	add -j 8 to the CMake build tool parameters
+	add "-j 8" to the CMake build tool parameters
 - (optional, if you want to profile Npackd with Very Sleepy)
+```
     ncl add -p visual-studio-community -p very-sleepy -p cv2pdb
+```
 	start Visual Studio Installer, add C++ development and restart the computer
 - (optional) profiling with GCC GProf
     see configure, but use the following command to configure:
+```
 	cmake -DCMAKE_CXX_FLAGS=-pg -DCMAKE_EXE_LINKER_FLAGS=-pg -DCMAKE_SHARED_LINKER_FLAGS=-pg -G "Ninja" C:\Users\IEUser\Documents\npackd-cpp
-	execute the program, e.g. "npackdcl detect"
+	npackdcl detect
 	gprof npackdcl.exe gmon.out > analysis.txt
+```
 	
 	
