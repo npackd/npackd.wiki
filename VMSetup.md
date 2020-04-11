@@ -9,7 +9,7 @@ How to setup a VM for Npackd development (e.g. under Linux):
 - Start "Oracle VM VirtualBox Manager"
    choose "File", "Import appliance..."
    navigate to "MSEdge-Win10.ova", use the default settings, press "Import"
-   Edit the VM definition: "General", "Extended", 
+- Edit the VM definition: "General", "Extended", 
 - (optional) "System", "Main memory", set to 8192 MB, 
    "System", "Processor", set to 8 CPUs
    "Audio", "Extended", check "Audio output"
@@ -21,7 +21,7 @@ How to setup a VM for Npackd development (e.g. under Linux):
 - (optional) Disable and enable bidirectional clipboard in VirtualBox under "Devices", "Common clipboard"
 - (optional) Start "Region & language" settings, change the language, restart the VM
 - Start cmd.exe as administrator
-```
+```bat
 msiexec.exe /qb- /i http://bit.ly/npackdcl64-1_25
 set path=c:\Program Files\NpackdCL;%path%
 ncl set-repo -u https://www.npackd.org/rep/zip?tag=libs -u https://www.npackd.org/rep/zip?tag=stable -u https://www.npackd.org/rep/zip?tag=stable64
@@ -33,7 +33,7 @@ mkdir c:\builds\npackd-minsizerel
 ncl add -p quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static --file c:\Builds\quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static
 ```
 - (optional) Start PowerShell as administrator
-```
+```powershell
 Set-ExecutionPolicy Unrestricted -Force 
 .\Windows10DebloaterGUI.ps1
 ```
@@ -43,7 +43,7 @@ Set-ExecutionPolicy Unrestricted -Force
 	Click "Remove registry keys associated with Bloatware"
 - ncl add -p msys2_64 --file c:\msys64
 - Start c:\msys64\mingw64.exe
-```
+```bash
 pacman -Syu --noconfirm
 pacman -Su --noconfirm
 pacman -S --noconfirm mingw-w64-x86_64-toolchain
@@ -55,7 +55,7 @@ pacman -S --noconfirm mingw64/mingw-w64-x86_64-zstd
     tim.lebedkov@gmail.com as the email and tim-lebedkov as user name.
 	Clone https://github.com/tim-lebedkov/npackd-cpp.git to C:\Users\IEUser\Documents\npackd-cpp
 - configure
-```
+```bat
 set path=C:\msys64\mingw64\bin;C:\Program Files\CMake\bin
 set CMAKE_INCLUDE_PATH=C:\Builds\quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static\include
 set CMAKE_LIBRARY_PATH=C:\Builds\quazip-dev-x86_64-w64_seh_posix_8.2-qt_5.12-static\lib
@@ -72,14 +72,14 @@ cmake C:\Users\IEUser\Documents\npackd-cpp -G "Ninja" -DCMAKE_BUILD_TYPE=MinSize
 	add "-j 8" to the CMake build tool parameters
 - (optional, if you want to profile Npackd with Very Sleepy)
 
-```
+```bat
 ncl add -p visual-studio-community -p very-sleepy -p cv2pdb
 ```
 start Visual Studio Installer, add C++ development and restart the computer
 - (optional) profiling with GCC GProf
     see configure, but use the following command to configure:
 
-```
+```bat
 cmake -DCMAKE_CXX_FLAGS=-pg -DCMAKE_EXE_LINKER_FLAGS=-pg -DCMAKE_SHARED_LINKER_FLAGS=-pg -G "Ninja" C:\Users\IEUser\Documents\npackd-cpp
 npackdcl detect
 gprof npackdcl.exe gmon.out > analysis.txt
