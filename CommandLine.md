@@ -39,8 +39,18 @@ The following command would remove the newest installed version of CMake:
 npackdcl.exe rm -p CMake
 ```
 
+Search for C++ related packages:
+```
+npackdcl search -q C++
+```
+
+List all available packages:
+```
+npackdcl search
+```
+
 <!--
-TODO: 1.27: describe "ncl add -u" and "ncl update -u"
+TODO: 1.27: describe "ncl add/update/search -u"
 -->
 
 # List of options for NpackdCL #
