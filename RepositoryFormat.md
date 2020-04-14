@@ -32,6 +32,7 @@ The root element should be named **root** and can contain **package** and **vers
         Npackd 1.20 implements the version 3.3 of the specification.
         Npackd 1.22 ... 1.24 implement the version 3.4 of the specification.
         Npackd 1.26 implements the version 3.5 of the specification.
+        Npackd 1.27 implements the version 3.6 of the specification.
     -->
     <spec-version>3.5</spec-version>
 
@@ -291,11 +292,43 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
         of this script is not equal to zero the package removal operation fails.
         If this file does not exist, the program will be stopped using default 
         available methods like closing its windows or killing the process.
-    -->
+
+	   (since 3.5/Npackd 1.26) the file .Npackd\Build.bat may be included and
+        will be called to build another package from this one. An empty directory
+		will be created for the output package. The name of the output
+		directory is passed in the environment variable NPACKD_PACKAGE_DIR to the
+		batch script. The name of the output package is passed in the environment
+		variable NPACKD_OUTPUT_PACKAGE. The current directory for running the
+		script will be the output directory. If the return code
+        of this script is not equal to zero the package build operation fails.
+
+	    (since 3.6/Npackd 1.27) the file .Npackd\ExportUserSettings.bat may be included and
+        will be called to export the user specific program settings. An empty directory
+		will be created for the output. The current directory for running the
+		script will be the output directory. If the return code
+        of this script is not equal to zero the operation fails.
+
+	    (since 3.6/Npackd 1.27) the file .Npackd\ExportUserSettings.bat 
+		may be included and
+        will be called to export the user specific program settings. 
+		An empty directory be created for the output. 
+		The current directory for running the
+		script will be the output directory. If the return code
+        of this script is not equal to zero the operation fails.
+
+        (since 3.6/Npackd 1.27) the file .Npackd\ImportUserSettings.bat may be 
+		included and be called to import the user specific program settings. 
+		The current directory for running the
+		script will be the directory with the settings. If the return code
+        of this script is not equal to zero the operation fails.
+	-->
     <file path=".Npackd\Install.bat">msiexec.exe /I ActivePerl-5.10.1.1007-MSWin32-x86.msi</file>
     <file path=".Npackd\Uninstall.bat">msiexec.exe /uninstall ActivePerl-5.10.1.1007-MSWin32-x86.msi</file>
+    <file path=".Npackd\Build.bat">gcc src\*.c</file>
+    <file path=".Npackd\ExportUserSettings.bat">copy %appdata%\MyProgram\shortcuts.xml .</file>
+    <file path=".Npackd\ImportUserSettings.bat">copy /y shortcuts.xml %appdata%\MyProgram</file>
 
-    <!-- 
+	<!-- 
         URL where the package can be downloaded (http: or https:).
         
         (since 2.1) the tag is not mandatory. Package version 
