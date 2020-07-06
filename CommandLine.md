@@ -51,6 +51,12 @@ npackdcl search
 
 <!--
 TODO: 1.27: describe "ncl add/update/search -u"
+
+Update all packages:
+```
+npackdcl update -q ""
+```
+
 -->
 
 # List of options for NpackdCL #
