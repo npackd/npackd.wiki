@@ -58,14 +58,3 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
     * post the link on Twitter
     * post the link on the forum
     * post the link on dzone.com
-
-# Update for packages on npackd.org #
-  * create newest versions for all packages
-  * backup the data from from www.npackd.org:
-    * gcloud config set project npackd
-	* gcloud auth login
-	* gcloud datastore export --namespaces="(default)" gs://npackd-backup
-	* gsutil cp -r gs://npackd-backup/2019-08-02T16:41:07_53806 Downloads
-  * backup the package binaries from http://files.npackd.org
-  * backup the package binaries from https://github.com/tim-lebedkov/packages/releases
-
