@@ -32,7 +32,7 @@ The root element should be named **root** and can contain **package** and **vers
         Npackd 1.20 implements the version 3.3 of the specification.
         Npackd 1.22 ... 1.24 implement the version 3.4 of the specification.
         Npackd 1.26 implements the version 3.5 of the specification.
-        Npackd 1.27 implements the version 3.6 of the specification.
+        Npackd 1.27 implements the version 4 of the specification.
     -->
     <spec-version>3.5</spec-version>
 
@@ -209,13 +209,17 @@ List of recommended tags:
   
 ### The version element ###
 
-Each package version tag must have a **name** attribute for the version number and a **package** attribute that references a previously defined package. Only numeric version numbers are supported. You will have to change "1.2b" for example to "1.2.2" or similar. For beta or alpha versions the "999" prefix can be used. For example "2.55beta" can be expressed as "2.54.999.1". An attribute **type** can have one of the two values **one-file** or **zip** (default value).
+Each package version tag must have a **name** attribute for the version number and a **package** attribute that references a previously defined package. Only numeric version numbers are supported. You will have to change "1.2b" for example to "1.2.2" or similar. For beta or alpha versions the "999" prefix can be used. For example "2.55beta" can be expressed as "2.54.999.1". An attribute **type** can have one of the these values:
+  * **one-file**
+  * **zip** (default value)
+  * **inno-setup** (since 4/Npackd 1.27). Package versions of this type are installers created with Inno Setup (https://jrsoftware.org/isinfo.php). These packages will be automatically installed and removed. Install.bat and Uninstall.bat will still be executed, if available. The used uninstaller should be called "unins000.exe".
+  * **nsis** (since 4/Npackd 1.27). Package versions of this type are installers created with NSIS (https://nsis.sourceforge.io/Main_Page). These packages will be automatically installed and removed. Install.bat and Uninstall.bat will still be executed, if available. The used uninstaller should be called "uninstall.exe".
 
 Packages of type **zip** are normal ZIP files with arbitrary structure.  It is not recommended to have a top-level directory in ZIP packages as this only creates additional sub-directory on the hard drive, but it is permitted.
 
 Packages of the type **one-file** can be files of any type. They are typically used to reference .msi or .exe files, but can also be used to download a database or similar data that consists of one file.
 
-**(since 1)** the files ".WPM\Install.bat" and ".WPM\Uninstall.bat" in the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). The batch files will be executed from the package directory (e.g. C:\Program Files (x86)\Npackd\com.activestate.ActivePerl-5.10.1.1007)
+**(since 1)** the files ".WPM\Install.bat" and ".WPM\Uninstall.bat" in the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). The batch files will be executed from the package directory (e.g. C:\Program Files (x86)\ActivePerl)
 
 **(since 2)** the files ".Npackd\Install.bat" and ".Npackd\Uninstall.bat" in  the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). If ".Npackd\Install.bat" exists, it is used instead of ".WPM\Install.bat". The same applies to ".WPM\Uninstall.bat". The batch files will be executed from the package directory (e.g. C:\Program Files (x86)\Npackd\com.activestate.ActivePerl-5.10.1.1007)
 
@@ -223,9 +227,14 @@ Packages of the type **one-file** can be files of any type. They are typically u
 
 **(since 3)** cmd.exe is used instead of running the .bat file directly. The latter uses the command line processor associated with .bat file, which is in most cases cmd.exe. Previous versions also always ran 32-bit version of cmd.exe. Since Npackd 1.16 64-bit version is choosen on 64-bit systems. The exact parameters used are:
 cmd.exe /U /E:ON /V:OFF /C ""<path and name of a .bat file>""
+Please note that since 4 the /U parameter is not used anymore.
 
 **(since 3.1)**
 The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installation for package versions of type **one-file** and contains the full path and file name to the downloaded binary. Example: C:\Program Files\MyPackage\MyPackageInstaller.exe
+
+**(since 4/Npackd 1.27)**
+The parameters for cmd.exe have changed to:
+cmd.exe /E:ON /V:OFF /C ""<path and name of a .bat file>""
 
 ```XML
 <version name="5.10.1.1007" package="com.activestate.active-perl"
@@ -302,13 +311,13 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
 		script will be the output directory. If the return code
         of this script is not equal to zero the package build operation fails.
 
-	    (since 3.6/Npackd 1.27) the file .Npackd\ExportUserSettings.bat may be included and
+	    (since 4/Npackd 1.27) the file .Npackd\ExportUserSettings.bat may be included and
         will be called to export the user specific program settings. An empty directory
 		will be created for the output. The current directory for running the
 		script will be the output directory. If the return code
         of this script is not equal to zero the operation fails.
 
-	    (since 3.6/Npackd 1.27) the file .Npackd\ExportUserSettings.bat 
+	    (since 4/Npackd 1.27) the file .Npackd\ExportUserSettings.bat 
 		may be included and
         will be called to export the user specific program settings. 
 		An empty directory be created for the output. 
@@ -316,7 +325,7 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
 		script will be the output directory. If the return code
         of this script is not equal to zero the operation fails.
 
-        (since 3.6/Npackd 1.27) the file .Npackd\ImportUserSettings.bat may be 
+        (since 4/Npackd 1.27) the file .Npackd\ImportUserSettings.bat may be 
 		included and be called to import the user specific program settings. 
 		The current directory for running the
 		script will be the directory with the settings. If the return code
