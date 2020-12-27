@@ -1,5 +1,8 @@
 # Documentation
 
+### Downloads
+* [Downloads](wiki/Downloads)
+
 ### Guides
 * [Changelog](wiki/ChangeLog)
 * [Command line](wiki/CommandLine)
@@ -14,6 +17,7 @@
 * [Using Npackd in GNU Make build scripts](wiki/UseInMake)
 * [Using Npackd with CMake build scripts](wiki/UseInCMake)
 * [Same package](wiki/SamePackage)
+* [Backup](wiki/Backup)
 * [Work items](wiki/WorkItems)
 
 ### Default repositories
@@ -21,7 +25,4 @@
 * [Default 64 bit repository](wiki/DefaultRepository64Bit)
 * [Default repository for unstable sofware](wiki/DefaultRepositoryUnstableSofware)
 * [Libraries repository](wiki/LibrariesRepository)
-
-### Downloads
-* [Downloads](wiki/Downloads)
 
