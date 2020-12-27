@@ -7,5 +7,5 @@
   * backup the package binaries from http://files.npackd.org with Filezilla
   * backup the package binaries from https://github.com/tim-lebedkov/packages/releases
     * cd ~/Dokumente/gopath/src/github.com/tim-lebedkov/npackd
-	* go run . download-binaries /media/tim/ExterneFestplatte/Npackd/github.com_tim-lebedkov_packages
+  * go run TestUnstableRep.go TestUnstableRep_linux.go -command download-binaries -target /media/tim/ExterneFestplatte/Npackd/github.com_tim-lebedkov_packages
 
