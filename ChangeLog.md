@@ -1,4 +1,6 @@
 # 1.26 #
+ * update checker
+ * filter for words that do not exist in package descriptions
  * improved logging, use Windows Event Log
  * update german translations (OgreTransporter)
  * button to open the proxy settings dialog
