@@ -1,3 +1,16 @@
+# 1.26 #
+ * improved logging, use Windows Event Log
+ * update german translations (OgreTransporter)
+ * button to open the proxy settings dialog
+ * do not translate accelerators
+ * bugfix: access violation
+ * faster scrolling
+ * XP/2003 are not supported anymore
+ * support for joker characters in CLU "unwrap-dir"
+
+## NpackdCL ##
+ * use color for the console output
+
 # 1.25 #
 
 ## Npackd ##
