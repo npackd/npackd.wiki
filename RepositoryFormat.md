@@ -219,9 +219,9 @@ Packages of type **zip** are normal ZIP files with arbitrary structure.  It is n
 
 Packages of the type **one-file** can be files of any type. They are typically used to reference .msi or .exe files, but can also be used to download a database or similar data that consists of one file.
 
-**(since 1)** the files ".WPM\Install.bat" and ".WPM\Uninstall.bat" in the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). The batch files will be executed from the package directory (e.g. C:\Program Files (x86)\ActivePerl)
+**(since 1)** the files ".WPM\Install.bat" and ".WPM\Uninstall.bat" in the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). The batch files will be executed from the package directory (e.g. C:\Program Files\ActivePerl)
 
-**(since 2)** the files ".Npackd\Install.bat" and ".Npackd\Uninstall.bat" in  the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). If ".Npackd\Install.bat" exists, it is used instead of ".WPM\Install.bat". The same applies to ".WPM\Uninstall.bat". The batch files will be executed from the package directory (e.g. C:\Program Files (x86)\Npackd\com.activestate.ActivePerl-5.10.1.1007)
+**(since 2)** the files ".Npackd\Install.bat" and ".Npackd\Uninstall.bat" in  the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). If ".Npackd\Install.bat" exists, it is used instead of ".WPM\Install.bat". The same applies to ".WPM\Uninstall.bat". The batch files will be executed from the package directory (e.g. C:\Program Files\ActivePerl)
 
 **(since 2.1)** a system-wide variable with the name NPACKD\_CL is always defined and points to the newest installed version of com.googlecode.windows-package-manager.NpackdCL. You can use npackdcl.exe to find other packages. During the execution of .Npackd\Install.bat and .Npackd\Uninstall.bat scripts the environment variables NPACKD\_PACKAGE\_NAME and NPACKD\_PACKAGE\_VERSION are defined and contain the full package name and version of the package currently being installed or uninstalled.
 
@@ -338,13 +338,18 @@ cmd.exe /E:ON /V:OFF /C ""<path and name of a .bat file>""
     <file path=".Npackd\ImportUserSettings.bat">copy /y shortcuts.xml %appdata%\MyProgram</file>
 
 	<!-- 
-        URL where the package can be downloaded (http: or https:).
+        URL where the package can be downloaded (http: or https:). The downloaded file
+        is stored on the local disk under the same name as the last part of the URL.
+        Example: "http://www.example.com/myfile.exe" will be stored as "myfile.exe".
         
         (since 2.1) the tag is not mandatory. Package version 
         definitions without a valid URL can only be used for detection. 
         
         (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
         resolved relative to the URL of the repository.
+
+        (since 4/Npackd 1.27) URLs without a file name will be downloaded to a file
+        named "data"
     -->
     <url>http://downloads.activestate.com/ActivePerl/releases/5.10.1.1007/ActivePerl-5.10.1.1007-MSWin32-x86.msi</url> 
 
