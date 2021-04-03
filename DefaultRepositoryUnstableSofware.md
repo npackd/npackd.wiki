@@ -1,4 +1,4 @@
-#summary Description of the default repository for unstable software.
+## Description of the default repository for unstable software. ##
 
   * Repository URL: https://npackd.appspot.com/rep/xml?tag=unstable
   * All software packages in this repository can be installed for free for private use. No trial versions are present. Please consult the corresponding licenses if you want to use them commercially.

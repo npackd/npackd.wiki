@@ -1,4 +1,4 @@
-#summary Description of the programming libraries repository.
+## Description of the programming libraries repository. ##
 
   * this repository contains only libraries for different programming languages and is only useful for software developers. Most of the packages contain the source code.
   * Repository URL: https://npackd.appspot.com/rep/xml?tag=libs

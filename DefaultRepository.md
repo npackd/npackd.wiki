@@ -1,4 +1,4 @@
-#summary Description of the default repository.
+## Description of the default repository ##
 
   * Repository URL: https://npackd.appspot.com/rep/xml?tag=stable
   * Currently over [https://npackd.appspot.com/rep/xml?tag=stable 300 applications] are available.

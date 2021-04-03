@@ -10,6 +10,7 @@
 * [Internals](wiki/Internals)
 * [Ideal package](wiki/IdealPackage)
 * [Installation scripts](wiki/InstallationScripts)
+* [Detect version of a program](wiki/DetectVersion)
 * [Package C++ libraries](wiki/PackageCPPLibraries)
 * [Release cycle](wiki/ReleaseCycle)
 * [Repository format](wiki/RepositoryFormat)
