@@ -51,10 +51,8 @@ If no significant bugs are found during 4 weeks after the beta release, promote 
   * update Carousel.html in NpackdWeb
   * mark the Npackd 32/64 bit and NpackdCL packages on npackd.org as "stable" or "stable64"
   * close the issues
-  * post to Twitter and to the forum
-  * post a "What is new in X.XX" article on dzone.com
+  * post "Npackd 1.25 is the next stable release: https://github.com/tim-lebedkov/npackd-cpp/releases/tag/version_1.25  … or from the default repositories."
+  * post a "What is new in X.XX" article
   * upload a screencast with the overview of new features to YouTube
     * replace the screencast on npackd.org
-    * post the link on Twitter
-    * post the link on the forum
-    * post the link on dzone.com
+    * post the link
