@@ -232,10 +232,6 @@ Please note that since 4 the /U parameter is not used anymore.
 **(since 3.1)**
 The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installation for package versions of type **one-file** and contains the full path and file name to the downloaded binary. Example: C:\Program Files\MyPackage\MyPackageInstaller.exe
 
-**(since 4/Npackd 1.27)**
-The parameters for cmd.exe have changed to:
-cmd.exe /E:ON /V:OFF /C ""<path and name of a .bat file>""
-
 ```XML
 <version name="5.10.1.1007" package="com.activestate.active-perl"
         type="one-file"> 
