@@ -307,12 +307,6 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
 		script will be the output directory. If the return code
         of this script is not equal to zero the package build operation fails.
 
-	    (since 4/Npackd 1.27) the file .Npackd\ExportUserSettings.bat may be included and
-        will be called to export the user specific program settings. An empty directory
-		will be created for the output. The current directory for running the
-		script will be the output directory. If the return code
-        of this script is not equal to zero the operation fails.
-
 	    (since 4/Npackd 1.27) the file .Npackd\ExportUserSettings.bat 
 		may be included and
         will be called to export the user specific program settings. 
