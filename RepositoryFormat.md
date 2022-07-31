@@ -141,18 +141,18 @@ The **name** attribute is mandatory and is an ID.
         See also the list of recommended categories below.
         Implementation note: Npackd 1.18 only supports one category element per package
         and only up to 2 category levels.
-	-->
+    -->
     <category>Text/Editor</category>
-	
-	<!--
+    
+    <!--
         (since 3.5/Npackd 1.26) [0..n] a tag (an ID). See below for the list of
-		standard tags.
+        standard tags.
     -->
     <tag>end-of-life</tag>
 
-	<!--
+    <!--
         (since 3.5/Npackd 1.26) [0..1] number of stars. Each user can assign a 
-		star to a package marking it as his favorite.
+        star to a package marking it as his favorite.
     -->
     <stars>12</stars>
 
@@ -172,7 +172,7 @@ The **name** attribute is mandatory and is an ID.
             one change log per package.
         - "screenshot" screen shot. Multiple screen shots are allowed.
         - (since 3.5/Npackd 1.26) "issues" issue tracker where you can see the list and 
-		    possibly file bugs and enhancements.
+            possibly file bugs and enhancements.
         The attribute "href" is mandatory and should contain a valid URL to the
         resource.
         
@@ -265,14 +265,14 @@ Packages of the type **one-file** can be files of any type. They are typically u
 
     <!-- 
         Additional files placed in the package directory. See the next chapter for the in-depth explanation.
-	-->
+    -->
     <file path=".Npackd\Install.bat">msiexec.exe /I ActivePerl-5.10.1.1007-MSWin32-x86.msi</file>
     <file path=".Npackd\Uninstall.bat">msiexec.exe /uninstall ActivePerl-5.10.1.1007-MSWin32-x86.msi</file>
     <file path=".Npackd\Build.bat">gcc src\*.c</file>
     <file path=".Npackd\ExportUserSettings.bat">copy %appdata%\MyProgram\shortcuts.xml .</file>
     <file path=".Npackd\ImportUserSettings.bat">copy /y shortcuts.xml %appdata%\MyProgram</file>
 
-	<!-- 
+    <!-- 
         URL where the package can be downloaded (http: or https:). The downloaded file
         is stored on the local disk under the same name as the last part of the URL.
         Example: "http://www.example.com/myfile.exe" will be stored as "myfile.exe".
@@ -322,7 +322,7 @@ Packages of the type **one-file** can be files of any type. They are typically u
     <!--
         (since 2.1) optional MSI product GUID for package
         detection. This is deprecated since 3.4/Npackd 1.22 without a 
-		replacement.
+        replacement.
     -->
     <detect-msi>{1D2C96C3-A3F3-49E7-B839-95279DED837F}</detect-msi>
 
@@ -330,7 +330,7 @@ Packages of the type **one-file** can be files of any type. They are typically u
         (since 2.1) package detection by SHA1 check sum of a file. If
         multiple detect-file tags are present, all files must match 
         for the package to be detected. This is deprecated since 3.4/Npackd 1.24 
-		without a replacement.
+        without a replacement.
     -->
     <detect-file>
         <!-- relative file path -->
