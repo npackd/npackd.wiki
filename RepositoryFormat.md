@@ -1,4 +1,3 @@
- * The default repositories hosted at http://www.npackd.org should not use prefixes, if possible.
 ## Introduction ##
 
 A repository consists of a single XML file that can be placed on a HTTP server. The file contains package and package version descriptions and references the packages using URLs. This makes at possible to create a software compilation repository with packages from different software vendors.
@@ -70,6 +69,7 @@ The parts of an ID cannot start or end with a dash or contain two dashes
 consecutively. Valid characters for the package name parts are:
 '-', '0'...'9', 'A'...'Z', `'_'`, 'a'..'z' and other Unicode letters.
 
+ * The default repositories hosted at http://www.npackd.org should not use prefixes, if possible.
  * Do not use prefixes, if possible. Example: "blender" is right, "com.blender.blender" is wrong.
  * Please consult https://repology.org/projects/ if choosing a name for a new package.
  * A package name should not contain the name of the vendor. Example: com.mycompany.office is right, but com.mycompany.mycompany-office is wrong.
@@ -219,18 +219,7 @@ Packages of type **zip** are normal ZIP files with arbitrary structure.  It is n
 
 Packages of the type **one-file** can be files of any type. They are typically used to reference .msi or .exe files, but can also be used to download a database or similar data that consists of one file.
 
-**(since 1)** the files ".WPM\Install.bat" and ".WPM\Uninstall.bat" in the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). The batch files will be executed from the package directory (e.g. C:\Program Files\ActivePerl)
-
-**(since 2)** the files ".Npackd\Install.bat" and ".Npackd\Uninstall.bat" in  the package directory or .zip file will be called to make additional changes to the system if necessary (see also the tag "file" below). If ".Npackd\Install.bat" exists, it is used instead of ".WPM\Install.bat". The same applies to ".WPM\Uninstall.bat". The batch files will be executed from the package directory (e.g. C:\Program Files\ActivePerl)
-
 **(since 2.1)** a system-wide variable with the name NPACKD\_CL is always defined and points to the newest installed version of com.googlecode.windows-package-manager.NpackdCL. You can use npackdcl.exe to find other packages. During the execution of .Npackd\Install.bat and .Npackd\Uninstall.bat scripts the environment variables NPACKD\_PACKAGE\_NAME and NPACKD\_PACKAGE\_VERSION are defined and contain the full package name and version of the package currently being installed or uninstalled.
-
-**(since 3)** cmd.exe is used instead of running the .bat file directly. The latter uses the command line processor associated with .bat file, which is in most cases cmd.exe. Previous versions also always ran 32-bit version of cmd.exe. Since Npackd 1.16 64-bit version is choosen on 64-bit systems. The exact parameters used are:
-cmd.exe /U /E:ON /V:OFF /C ""<path and name of a .bat file>""
-Please note that since 4 the /U parameter is not used anymore.
-
-**(since 3.1)**
-The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installation for package versions of type **one-file** and contains the full path and file name to the downloaded binary. Example: C:\Program Files\MyPackage\MyPackageInstaller.exe
 
 ```XML
 <version name="5.10.1.1007" package="com.activestate.active-perl"
@@ -275,51 +264,7 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
     <cmd-file path="bin\perl.exe"/> 
 
     <!-- 
-        (since 1/Npackd 1.10) additional files can be placed in the package directory. The whole file content 
-        is supplied between in a file tag. The path attribute is mandatory and contains a
-        relative path where the file should be stored. This can be used to place scripts
-        for installation and uninstallation for packages that do not follow the 
-        package format.
-
-        (since Npackd 1.16) the contents is saved in UTF-8 instead
-        of the default system encoding. Please note that .bat files 
-        are always encoded using the default platform encoding
-        Unicode is not supported in batch files by cmd.exe, 
-        not even UTF-16. This means that you should only use ASCII 
-        characters in batch files. UTF-8 has the same internal 
-        representation as one-byte-per-character Windows encodings 
-        for ASCII characters 0 to 127. Nonetheless cmd.exe is started
-        with the /U parameter and all input and output for the internal
-        commands will be done using UTF-16.
-
-        (since 3.2/Npackd 1.19) the file .Npackd\Stop.bat may be included and
-        will be called to stop a running package version. If the return code
-        of this script is not equal to zero the package removal operation fails.
-        If this file does not exist, the program will be stopped using default 
-        available methods like closing its windows or killing the process.
-
-	   (since 3.5/Npackd 1.26) the file .Npackd\Build.bat may be included and
-        will be called to build another package from this one. An empty directory
-		will be created for the output package. The name of the output
-		directory is passed in the environment variable NPACKD_PACKAGE_DIR to the
-		batch script. The name of the output package is passed in the environment
-		variable NPACKD_OUTPUT_PACKAGE. The current directory for running the
-		script will be the output directory. If the return code
-        of this script is not equal to zero the package build operation fails.
-
-	    (since 4/Npackd 1.27) the file .Npackd\ExportUserSettings.bat 
-		may be included and
-        will be called to export the user specific program settings. 
-		An empty directory be created for the output. 
-		The current directory for running the
-		script will be the output directory. If the return code
-        of this script is not equal to zero the operation fails.
-
-        (since 4/Npackd 1.27) the file .Npackd\ImportUserSettings.bat may be 
-		included and be called to import the user specific program settings. 
-		The current directory for running the
-		script will be the directory with the settings. If the return code
-        of this script is not equal to zero the operation fails.
+        Additional files placed in the package directory. See the next chapter for the in-depth explanation.
 	-->
     <file path=".Npackd\Install.bat">msiexec.exe /I ActivePerl-5.10.1.1007-MSWin32-x86.msi</file>
     <file path=".Npackd\Uninstall.bat">msiexec.exe /uninstall ActivePerl-5.10.1.1007-MSWin32-x86.msi</file>
@@ -396,3 +341,76 @@ The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installat
     </detect-file>
 </version> 
 ```
+
+### The file element ###
+
+**(since 1/Npackd 1.10)** additional files can be placed in the package directory. 
+The whole file content is supplied between in a file tag. 
+The path attribute is mandatory and contains a
+relative path where the file should be stored. This can be used e.g. to place scripts
+for installation and uninstallation for packages that do not follow the 
+package format.
+
+**(since 3/Npackd 1.16)** the contents is saved in UTF-8 instead
+of the default system encoding. Please note that .bat files 
+are always encoded using the default platform encoding
+Unicode is not supported in batch files by cmd.exe, 
+not even UTF-16. This means that you should only use ASCII 
+characters in batch files. UTF-8 has the same internal 
+representation as one-byte-per-character Windows encodings 
+for ASCII characters 0 to 127. Nonetheless cmd.exe is started
+with the /U parameter and all input and output for the internal
+commands will be done using UTF-16.
+
+**(since 3/Npackd 1.16)** cmd.exe is used instead of running the .bat file directly. The latter uses the command line processor associated with .bat file, which is in most cases cmd.exe. Previous versions also always ran 32-bit version of cmd.exe. Since Npackd 1.16 64-bit version is choosen on 64-bit systems. The exact parameters used are:
+cmd.exe /U /E:ON /V:OFF /C ""<path and name of a .bat file>""
+Please note that since 4 the /U parameter is not used anymore.
+
+#### Install.bat and Uninstall.bat ####
+
+**(since 1/Npackd 1.10)** the files ".WPM\Install.bat" and ".WPM\Uninstall.bat" in the package directory or .zip file will be called to make additional changes to the system if necessary. The batch files will be executed from the package directory (e.g. C:\Program Files\ActivePerl).
+
+**(since 2/Npackd 1.14)** the files ".Npackd\Install.bat" and ".Npackd\Uninstall.bat" in  the package directory or .zip file will be called to make additional changes to the system if necessary. If ".Npackd\Install.bat" exists, it is used instead of ".WPM\Install.bat". The same applies to ".WPM\Uninstall.bat". The batch files will be executed from the package directory (e.g. C:\Program Files\ActivePerl)
+
+**(since 3.1/Npackd 1.18)**
+The environment variable NPACKD\_PACKAGE\_BINARY is defined during the installation for package versions of type **one-file** and contains the full path and file name to the downloaded binary. Example: C:\Program Files\MyPackage\MyPackageInstaller.exe
+
+#### Stop.bat ####
+
+**(since 3.2/Npackd 1.19)** the file .Npackd\Stop.bat may be included and
+will be called to stop a running package version. If the return code
+of this script is not equal to zero the package removal operation fails.
+If this file does not exist, the program will be stopped using default 
+available methods like closing its windows or killing the process.
+The current directory for running the script is the directory where the
+package is installed. 
+
+#### Build.bat ####
+
+**(since 3.5/Npackd 1.26)** the file .Npackd\Build.bat may be included and
+will be called to build another package from this one. An empty directory
+will be created for the output package. The directory of the installed package
+is passed in the environment variable NPACKD_PACKAGE_DIR to the
+batch script. The name of the output package is passed in the environment
+variable NPACKD_OUTPUT_PACKAGE. The current directory for running the
+script will be the output directory. If the return code
+of this script is not equal to zero the package build operation fails.
+
+#### ExportUserSettings.bat and ImportUserSettings.bat ####
+
+**(since 4/Npackd 1.27)** the file .Npackd\ExportUserSettings.bat 
+may be included and will be called to export the user specific program settings. 
+An empty directory be created for the output. 
+The directory of the installed package
+is passed in the environment variable NPACKD_PACKAGE_DIR to the batch script.
+The current directory for running the
+script will be the output directory. If the return code
+of this script is not equal to zero the operation fails.
+
+**(since 4/Npackd 1.27)** the file .Npackd\ImportUserSettings.bat may be 
+included and be called to import the user specific program settings. 
+The directory of the installed package
+is passed in the environment variable NPACKD_PACKAGE_DIR to the batch script.
+The current directory for running the
+script will be the directory with the settings. If the return code
+of this script is not equal to zero the operation fails.
