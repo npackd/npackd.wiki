@@ -31,7 +31,7 @@ The root element should be named **root** and can contain **package** and **vers
         Npackd 1.20 implements the version 3.3 of the specification.
         Npackd 1.22 ... 1.24 implement the version 3.4 of the specification.
         Npackd 1.26 implements the version 3.5 of the specification.
-        Npackd 1.27 implements the version 4 of the specification.
+        Npackd 1.27 implements the version 3.6 of the specification.
     -->
     <spec-version>3.5</spec-version>
 
@@ -212,14 +212,10 @@ List of recommended tags:
 Each package version tag must have a **name** attribute for the version number and a **package** attribute that references a previously defined package. Only numeric version numbers are supported. You will have to change "1.2b" for example to "1.2.2" or similar. For beta or alpha versions the "999" prefix can be used. For example "2.55beta" can be expressed as "2.54.999.1". An attribute **type** can have one of the these values:
   * **one-file**
   * **zip** (default value)
-  * **inno-setup** (since 4/Npackd 1.27). Package versions of this type are installers created with Inno Setup (https://jrsoftware.org/isinfo.php). These packages will be automatically installed and removed. Install.bat and Uninstall.bat will still be executed, if available. The used uninstaller should be called "unins000.exe".
-  * **nsis** (since 4/Npackd 1.27). Package versions of this type are installers created with NSIS (https://nsis.sourceforge.io/Main_Page). These packages will be automatically installed and removed. Install.bat and Uninstall.bat will still be executed, if available. The used uninstaller should be called "uninstall.exe".
 
 Packages of type **zip** are normal ZIP files with arbitrary structure.  It is not recommended to have a top-level directory in ZIP packages as this only creates additional sub-directory on the hard drive, but it is permitted.
 
 Packages of the type **one-file** can be files of any type. They are typically used to reference .msi or .exe files, but can also be used to download a database or similar data that consists of one file.
-
-**(since 2.1)** a system-wide variable with the name NPACKD\_CL is always defined and points to the newest installed version of com.googlecode.windows-package-manager.NpackdCL. You can use npackdcl.exe to find other packages. During the execution of .Npackd\Install.bat and .Npackd\Uninstall.bat scripts the environment variables NPACKD\_PACKAGE\_NAME and NPACKD\_PACKAGE\_VERSION are defined and contain the full package name and version of the package currently being installed or uninstalled.
 
 ```XML
 <version name="5.10.1.1007" package="com.activestate.active-perl"
@@ -283,7 +279,7 @@ Packages of the type **one-file** can be files of any type. They are typically u
         (since 3.4/Npackd 1.22) the URL must not be absolute and will be 
         resolved relative to the URL of the repository.
 
-        (since 4/Npackd 1.27) URLs without a file name will be downloaded to a file
+        (since 3.6/Npackd 1.27) URLs without a file name will be downloaded to a file
         named "data"
     -->
     <url>http://downloads.activestate.com/ActivePerl/releases/5.10.1.1007/ActivePerl-5.10.1.1007-MSWin32-x86.msi</url> 
@@ -364,7 +360,12 @@ commands will be done using UTF-16.
 
 **(since 3/Npackd 1.16)** cmd.exe is used instead of running the .bat file directly. The latter uses the command line processor associated with .bat file, which is in most cases cmd.exe. Previous versions also always ran 32-bit version of cmd.exe. Since Npackd 1.16 64-bit version is choosen on 64-bit systems. The exact parameters used are:
 cmd.exe /U /E:ON /V:OFF /C ""<path and name of a .bat file>""
-Please note that since 4 the /U parameter is not used anymore.
+
+#### NPACKD\_CL ####
+**(since 2.1)** the environment variable with the name NPACKD\_CL is defined for all scripts and points to the newest installed version of com.googlecode.windows-package-manager.NpackdCL. 
+
+#### NPACKD\_PACKAGE\_NAME and NPACKD\_PACKAGE\_VERSION ####
+**(since 2.1)** the environment variables NPACKD\_PACKAGE\_NAME and NPACKD\_PACKAGE\_VERSION are defined for all scripts and contain the full package name and version of the package currently being installed or uninstalled.
 
 #### Install.bat and Uninstall.bat ####
 
@@ -398,7 +399,7 @@ of this script is not equal to zero the package build operation fails.
 
 #### ExportUserSettings.bat and ImportUserSettings.bat ####
 
-**(since 4/Npackd 1.27)** the file .Npackd\ExportUserSettings.bat 
+**(since 3.6/Npackd 1.27)** the file .Npackd\ExportUserSettings.bat 
 may be included and will be called to export the user specific program settings. 
 An empty directory be created for the output. 
 The directory of the installed package
@@ -407,7 +408,7 @@ The current directory for running the
 script will be the output directory. If the return code
 of this script is not equal to zero the operation fails.
 
-**(since 4/Npackd 1.27)** the file .Npackd\ImportUserSettings.bat may be 
+**(since 3.6/Npackd 1.27)** the file .Npackd\ImportUserSettings.bat may be 
 included and be called to import the user specific program settings. 
 The directory of the installed package
 is passed in the environment variable NPACKD_PACKAGE_DIR to the batch script.
